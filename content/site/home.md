@@ -32,7 +32,7 @@ layers:
         usedBy: [recueve, prowith]
         detailOnly: true
       - name: SSE
-        usedBy: [lotto-ai]
+        usedBy: [recueve, lotto-ai]
         detailOnly: true
   - name: 워커
     items:
