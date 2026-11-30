@@ -166,6 +166,69 @@ describe("insertBefore", () => {
   });
 });
 
+describe("insertBefore의 within (절 안에서만 기준 줄을 찾는다)", () => {
+  const DOC = [
+    "## 2. 상세",
+    "",
+    "### 2-1. 가",
+    "",
+    "#### 결정",
+    "",
+    "### 2-2. 나",
+    "",
+    "- 나 불릿",
+    "",
+    "#### 결정",
+    "",
+    "#### 덧붙임",
+    "",
+    "---",
+    "",
+    "## 3. 다음",
+    "",
+    "---",
+    "",
+  ].join("\n");
+
+  test("기준 줄이 글 전체에 여럿이어도 within 절 안에서 한 줄이면 그 앞에 끼운다", () => {
+    const out = insertBefore(DOC, "#### 결정", "**나 묶음**\n\n- 나 상세", "### 2-2. 나").split("\n");
+    assert.deepEqual(out.slice(8, 15), ["- 나 불릿", "", "**나 묶음**", "", "- 나 상세", "", "#### 결정"]);
+    assert.equal(out.indexOf("**나 묶음**") > out.indexOf("### 2-2. 나"), true);
+  });
+
+  test("절은 같거나 높은 단계의 다음 제목 전까지라, 낮은 단계 제목 뒤의 기준 줄도 찾고 다음 절의 줄은 세지 않는다", () => {
+    const out = insertBefore(DOC, "---", "**끝 묶음**", "### 2-2. 나").split("\n");
+    const at = out.indexOf("**끝 묶음**");
+    assert.equal(out[at + 2], "---");
+    assert.ok(at > out.indexOf("#### 덧붙임") && at < out.indexOf("## 3. 다음"));
+  });
+
+  test("within 제목이 없거나 둘 이상이면 멈춘다", () => {
+    assert.throws(() => insertBefore(DOC, "#### 결정", "**묶음**", "### 2-9. 없음"), /"### 2-9. 없음" 제목 줄이 한 줄이어야 하는데 0줄/);
+    assert.throws(() => insertBefore(`${DOC}### 2-2. 나 다시\n`, "#### 결정", "**묶음**", "### 2-2. 나"), /제목 줄이 한 줄이어야 하는데 2줄/);
+  });
+
+  test("within 제목은 제목 줄이어야 한다", () => {
+    assert.throws(() => insertBefore(DOC, "#### 결정", "**묶음**", "- 나 불릿"), /"- 나 불릿" 제목 줄이 한 줄이어야 하는데 0줄/);
+  });
+
+  test("기준 줄이 within 절 안에 없거나 둘 이상이면 멈춘다", () => {
+    assert.throws(() => insertBefore(DOC, "## 3. 다음", "**묶음**", "### 2-2. 나"), /절 안에서 "## 3. 다음"로 시작하는 줄이 한 줄이어야 하는데 0줄/);
+    assert.throws(() => insertBefore(DOC.replace("#### 덧붙임", "#### 결정 둘"), "#### 결정", "**묶음**", "### 2-2. 나"), /절 안에서 "#### 결정"로 시작하는 줄이 한 줄이어야 하는데 2줄/);
+  });
+
+  test("코드 블록 안의 # 줄은 제목으로 보지 않는다", () => {
+    const fenced = DOC.replace("- 나 불릿", "```\n# 주석\n```");
+    const out = insertBefore(fenced, "#### 결정", "**나 묶음**", "### 2-2. 나").split("\n");
+    assert.equal(out[out.indexOf("**나 묶음**") + 2], "#### 결정");
+    assert.ok(out.indexOf("**나 묶음**") > out.indexOf("# 주석"));
+  });
+
+  test("끼울 묶음의 첫 줄은 절 밖에서 원본에 돌아와도 멈춘다", () => {
+    assert.throws(() => insertBefore(DOC.replace("## 3. 다음", "## 3. 다음\n\n**나 묶음**"), "#### 결정", "**나 묶음**", "### 2-2. 나"), /"\*\*나 묶음\*\*" 줄이 이미 원본에 있습니다/);
+  });
+});
+
 test("알 수 없는 변환이면 멈춘다", () => {
   assert.throws(() => applyTransforms("본문", [{ type: "replace-all" }]), SyncError);
 });
