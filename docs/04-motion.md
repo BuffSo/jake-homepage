@@ -26,12 +26,12 @@
 
 | 층 | 기술 |
 |---|---|
-| 화면 | Next.js, React, Tailwind, shadcn/ui (층 줄에 싣지 않음: D3.js, React Native, Expo) |
+| 화면 | Next.js, Tailwind, React Native (층 줄에 싣지 않음: React, shadcn/ui, D3.js, Expo) |
 | API | NestJS, Node.js, TypeScript (층 줄에 싣지 않음: nestjs-i18n, SSE) |
 | 워커 | BullMQ, Cron, Lambda, EventBridge (층 줄에 싣지 않음: yt-dlp, Python) |
 | 데이터 | PostgreSQL, MySQL, MongoDB, Redis (층 줄에 싣지 않음: Supabase, Prisma, Qdrant) |
 | 인프라 | AWS, Docker, Vercel, GitHub Actions |
-| AI | Claude Code, Codex, Claude API, Gemini (층 줄에 싣지 않음: Voyage) |
+| AI | Claude Code, Claude API, Codex, Gemini (층 줄에 싣지 않음: Voyage) |
 
 층을 누르면 서비스마다 그 층에서 쓴 기술이 보입니다. 층 줄에 싣지 않은 기술도 여기에는 나옵니다.
 
@@ -42,7 +42,7 @@
 | 워커 | BullMQ · yt-dlp | Cron | Lambda · EventBridge · Python |
 | 데이터 | MySQL · Redis · Prisma · Qdrant | PostgreSQL · Prisma | PostgreSQL · Supabase · MongoDB · Redis · Prisma |
 | 인프라 | AWS · Docker · Vercel · GitHub Actions | AWS · Docker · Vercel · GitHub Actions | AWS · Vercel |
-| AI | Claude Code · Codex · Claude API · Gemini · Voyage | Claude Code | Claude Code |
+| AI | Claude Code · Claude API · Codex · Gemini · Voyage | Claude Code | Claude Code |
 
 층에 싣는 기술 이름과 짝의 근거는 각 서비스의 소스 코드입니다([ADR-0010](adr/0010-stack-from-source.md), 2026-10-16). 이력서와 포트폴리오는 서비스마다 대표 기술만 적어서, 원문 낱말로 정하면 실제로 쓴 기술이 빠졌습니다.
 
@@ -53,20 +53,28 @@
   - Codex는 Recueve 가이드 문서에 남은 Codex CLI 실행 기록(`codex exec`)입니다. RAG 답을 채점하는 데 썼습니다. 낱말 Codex만으로는 보지 않습니다. 설치한 스킬의 설명에도 그 낱말이 나오기 때문입니다.
   - Gemini는 직접 만든 이미지 생성 MCP 서버(Gemini API 사용)가 Recueve를 만들며 남긴 그림입니다.
 - AI 층에서 MCP를 뺐습니다(2026-11-30). Claude Code에 서버를 붙이는 연결 방식이라, 도구 이름을 싣는 층 줄과 맞지 않았습니다. 그 자리에 Codex를 넣었습니다.
+  - 같은 날 Claude API를 Codex 앞으로 옮겼습니다. Claude 도구 둘을 붙이고 다른 회사 도구를 뒤에 둡니다. Codex가 둘째였던 것은 빠진 MCP 자리에 그대로 넣었기 때문입니다.
+- 화면 층 줄에서 shadcn/ui와 React를 빼고 React Native를 넣었습니다(2026-11-30). 세 기술 모두 층을 누르면 서비스별 줄에 그대로 나옵니다.
+  - shadcn/ui는 React와 Tailwind 위에 얹는 부품 모음입니다. AI 층에서 MCP를 뺀 것과 같은 판단입니다.
+  - React Native가 층 줄에 있으면 화면 층이 웹과 앱을 함께 보여 줍니다.
+  - React는 360 폭에서 한 줄에 들어가게 층 줄에서 뺐습니다. 「Next.js · React · Tailwind · React Native」(41자)는 360 폭에서 「React / Native」로 갈라져 두 줄이 되었습니다. React는 Next.js와 React Native 두 이름 안에 이미 들어 있고, 층을 누르면 세 서비스 줄에 나옵니다. 휴대폰에서 층 버튼의 여백을 줄이는 안(남는 폭 1.2px)과 비교해 골랐습니다([비교판](design/stack-source/screen-row-board-360.png)).
 - 워커의 Cron은 ProWith의 API 서버 안에서 도는 예약 작업입니다(`@nestjs/schedule`). 큐는 없지만 요청과 따로 도는 작업이라 워커 층에 둡니다.
 - AWS Lambda는 층 글자에서 "Lambda"로 줄였습니다. AWS는 인프라 층에 따로 있고, 360 폭 휴대폰에서 워커 층이 한 줄에 들어가게 하기 위해서입니다.
 - 층 줄에는 층마다 네 개까지만 싣습니다(2026-10-21). 360~390 폭과 1024 폭에서 다섯 개면 데이터 층이 두 줄로 넘쳤습니다. 더 싣는 기술은 `content/site/home.md`에서 `detailOnly: true`로 두어, 층 줄에는 없고 층을 눌렀을 때 서비스별 줄에만 보이게 합니다. 테스트가 네 개 한도를 봅니다(`scripts/lib/content.test.mjs`).
   - 데이터 층 줄은 저장소(PostgreSQL, MySQL, MongoDB, Redis)만 둡니다. Supabase는 Lotto의 PostgreSQL을 둔 곳이고, Prisma는 저장소에 접근하는 ORM이라 서비스별 줄에만 나옵니다.
   - Supabase와 MongoDB는 Lotto 코드의 `@supabase/supabase-js`, `mongoose`로 확인했습니다.
   - Qdrant, React Native, Expo는 Recueve 코드의 `@qdrant/js-client-rest`, `react-native`, `expo`로 확인했습니다. Voyage는 SDK 없이 API를 직접 부르므로, 소스 코드에서 Voyage API 주소를 부르는 줄로 확인합니다. 시험 파일과 문서, 주석은 보지 않습니다.
-  - 서비스마다 그 서비스만의 일을 보여 주는 기술도 서비스별 줄에만 싣습니다. ProWith 조직도를 그리는 D3.js, Recueve·ProWith의 다국어 응답(nestjs-i18n), Lotto의 실시간 알림과 Recueve의 답변 스트리밍(SSE), Recueve 워커가 영상 자막을 뽑는 yt-dlp, Recueve의 RAG 질문하기가 쓰는 벡터 색인(Qdrant)과 임베딩(Voyage), Recueve의 안드로이드 앱(React Native, Expo)입니다. 모두 이력서·포트폴리오의 서비스 항목에 나옵니다.
+  - 서비스마다 그 서비스만의 일을 보여 주는 기술도 서비스별 줄에만 싣습니다. ProWith 조직도를 그리는 D3.js, Recueve·ProWith의 다국어 응답(nestjs-i18n), Lotto의 실시간 알림과 Recueve의 답변 스트리밍(SSE), Recueve 워커가 영상 자막을 뽑는 yt-dlp, Recueve의 RAG 질문하기가 쓰는 벡터 색인(Qdrant)과 임베딩(Voyage), Recueve 안드로이드 앱의 프레임워크(Expo)입니다. 모두 이력서·포트폴리오의 서비스 항목에 나옵니다.
   - 서비스별 줄은 휴대폰에서 두 줄까지 허용하고, 세 줄은 만들지 않습니다(2026-11-30). 360 폭의 서비스 칸은 고정폭 글자 49자가 한 줄입니다. 지금 두 줄이 되는 것은 Recueve 화면 줄(60자)과 360 폭의 Recueve AI 줄(50자)입니다. E2E가 360 폭에서 모든 서비스별 줄이 두 줄 이하인지 봅니다(`e2e/home.spec.ts`). 360·375·390·1280 폭에서 화면 층과 AI 층을 누른 캡처는 [라이트](design/stack-source/recueve-lines-board-light.png)와 [다크](design/stack-source/recueve-lines-board-dark.png)에 있습니다.
   - 줄은 「 · 」 뒤에서만 바뀝니다. 기술 이름과 뒤의 「 ·」를 줄바꿈 없는 덩이로 묶어, 「React / Native」처럼 이름 한가운데서 갈리거나 다음 줄이 「·」로 시작하지 않게 했습니다. 같은 E2E가 이름이 두 줄에 걸치지 않는지도 봅니다.
   - 두 줄은 허용하는 한도이고 채울 자리가 아닙니다. 줄이 두 줄이 되면 그 칸이 한 줄(17.6px) 길어지므로, 그 서비스만의 일을 보여 주는 기술만 더합니다. 그래서 Recharts(넣으면 ProWith 화면 줄이 57자로 두 줄)와 상태 관리, 폼, 테스트 도구 같은 라이브러리는 넣지 않았습니다.
 - 서비스 목록의 칸은 기술 줄을 보이지 않게 겹쳐, 가장 긴 줄에 맞춘 높이를 미리 잡습니다. 줄바꿈은 낱말 경계에서 일어나 글자 수로는 높이를 알 수 없기 때문입니다. 그래서 1024 폭처럼 기술 줄이 두 줄이 되어도 층을 눌러 목록 높이가 바뀌지 않습니다. 겹치는 줄은 폭에 따라 다릅니다.
   - 데스크톱(lg 이상)은 세 칸이 나란하므로 세 서비스의 기술 줄을 모두 겹쳐 같은 높이를 잡습니다. 칸 아래의 주소 줄을 맞추기 위해서입니다. 1280에서 Lotto 데이터 줄만 두 줄이 되자 Lotto 칸의 주소가 다른 두 칸보다 내려가서 맞췄습니다([비교판](design/stack-source/data-layer-board-1280.png)).
   - 휴대폰(lg 미만)은 칸이 위아래로 쌓여 맞출 주소 줄이 없으므로, 칸마다 자기 서비스의 줄만 겹칩니다(2026-11-30). 세 서비스의 줄을 모두 겹치면 줄 하나가 두 줄이 될 때 세 칸이 모두 한 줄씩 길어집니다. 360 폭에서 Recueve 화면 줄이 두 줄이 되자 목록이 145.8px에서 198.6px가 되었고, 자기 줄만 겹치니 163.4px로 Recueve 칸만 길어졌습니다([비교판](design/stack-source/mobile-own-lines-board-360.png)).
-- 층 글자는 360 폭에서도 한 줄에 들어가야 합니다. 지금 가장 긴 줄은 AI 층(41자)입니다. 그래서 TanStack Query, nginx처럼 핵심이지만 길이를 넘기는 기술은 층 줄에 넣지 않았습니다.
+- 층 글자는 360 폭에서도 한 줄에 들어가야 합니다. 그래서 TanStack Query, nginx처럼 핵심이지만 길이를 넘기는 기술은 층 줄에 넣지 않았습니다.
+  - 한도는 글자 수가 아니라 층 이름 폭을 더한 값입니다. 버튼 한 줄을 층 이름과 층 줄이 나눠 쓰므로, 이름이 넓은 층일수록 층 줄의 자리가 줄어듭니다. 층 줄의 고정폭 글자 하나가 6.6px이고, 360 폭에서 화면·워커 층 줄은 39자, API 층 줄은 40자, 데이터·인프라 층 줄은 38자, AI 층 줄은 41자까지 들어갑니다. 같은 41자라도 AI 층 줄은 들어가고 화면 층 줄은 넘쳤습니다.
+  - 지금 가장 빠듯한 줄은 인프라 층(38자, 남는 폭 0.9px)이고, 그다음이 AI 층(41자, 3.7px)입니다.
+  - E2E가 360 폭에서 층 줄 여섯이 모두 한 줄인지 봅니다(`e2e/home.spec.ts`). 모바일 E2E의 기본 폭 375로는 360에서만 넘치는 줄을 잡지 못합니다. 41자 화면 층 줄은 375 폭에서는 한 줄에 들어갔습니다.
 - 지금 표에서는 어느 층을 눌러도 흐려지는 서비스가 없습니다. 흐림 동작은 데이터가 바뀔 때를 위해 남깁니다.
 
 워커 층은 API와 데이터 사이에 둡니다. 요청에 바로 답하는 서버와 뒤에서 오래 도는 작업을 나눠 설계한다는 점이 층의 순서로 드러나게 하기 위해서입니다. Redis는 큐의 저장소로도 쓰지만 캐시와 인증 토큰에도 쓰므로 데이터 층에 둡니다.
