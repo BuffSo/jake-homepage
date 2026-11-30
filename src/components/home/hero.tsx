@@ -14,7 +14,8 @@ import { StackLayers } from "./stack-layers";
 export function Hero() {
   const home = getHome();
   const projects = getProjects();
-  // 세 서비스의 기술 줄을 모두 겹쳐 둔다. 한 서비스의 줄만 길어도 세 칸이 같은 높이를 잡아 데스크톱에서 주소 줄이 맞는다.
+  // 데스크톱은 세 서비스의 기술 줄을 모두 겹쳐 둔다. 한 서비스의 줄만 길어도 세 칸이 같은 높이를 잡아 주소 줄이 맞는다.
+  // 휴대폰은 칸이 위아래로 쌓여 맞출 주소 줄이 없으므로, 칸마다 자기 서비스의 줄만 높이를 잡는다(service-list.tsx).
   const allTechLines = [...new Set(projects.flatMap((project) => techLines(home.layers, project.slug)))];
   const services: ServiceItem[] = projects.map((project) => ({
     slug: project.slug,
@@ -24,6 +25,7 @@ export function Hero() {
     href: project.liveUrl,
     domain: new URL(project.liveUrl).host,
     techLines: allTechLines,
+    ownTechLines: techLines(home.layers, project.slug),
   }));
 
   // 첫 줄은 마지막 낱말 앞에서 줄을 바꾼다 ("Idea to / production.").

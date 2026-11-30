@@ -5,8 +5,11 @@ export function layerTechs(layer: Layer | null, slug: ProjectSlug): string[] {
   return layer?.items.filter((item) => item.usedBy.includes(slug)).map((item) => item.name) ?? [];
 }
 
+// 기술 이름 사이의 구분자. 서비스 목록은 이 자리에서만 줄을 바꾼다(service-list.tsx).
+export const TECH_SEPARATOR = " · ";
+
 export function techLine(names: string[]): string {
-  return names.join(" · ");
+  return names.join(TECH_SEPARATOR);
 }
 
 // 그 서비스가 층마다 쓴 기술 줄(겹치지 않게). 줄바꿈은 낱말 경계에서 일어나 글자 수로 높이를 알 수 없으므로,

@@ -1,9 +1,10 @@
 "use client";
 
+import { Fragment } from "react";
 import { ExternalLink } from "@/components/external-link";
 import type { ProjectSlug } from "@/lib/content";
 import { useLayerFocus } from "./layer-focus";
-import { layerTechs, techLine } from "./layer-techs";
+import { layerTechs, TECH_SEPARATOR } from "./layer-techs";
 
 export type ServiceItem = {
   slug: ProjectSlug;
@@ -12,12 +13,26 @@ export type ServiceItem = {
   line: string;
   href: string;
   domain: string;
-  /** 세 서비스가 층마다 쓴 기술 줄 전부. 모두 보이지 않게 겹쳐 가장 높은 줄의 자리를 미리 잡으므로 세 칸이 같은 높이다. */
+  /** 세 서비스가 층마다 쓴 기술 줄 전부. 데스크톱은 모두 보이지 않게 겹쳐 가장 높은 줄의 자리를 미리 잡으므로 세 칸이 같은 높이다. */
   techLines: string[];
+  /** 그중 이 서비스의 줄. 휴대폰(lg 미만)은 이 줄만 겹쳐, 한 서비스의 줄이 두 줄이 되어도 그 칸만 길어진다. */
+  ownTechLines: string[];
 };
 
 // 쓴 기술 줄과 그 자리를 잡는 줄이 같은 글자를 써야 높이가 맞는다.
 const TECH_LINE = "font-mono text-[0.6875rem] leading-[1.6] md:text-[0.8125rem] lg:leading-[1.65]";
+
+// 기술 줄이 두 줄이 될 때 「React / Native」처럼 이름 한가운데서 갈리지 않게, 이름과 뒤의 「 ·」를 한 덩이로 묶어 줄바꿈을 막는다.
+// 그래서 줄은 「 · 」 뒤의 빈칸에서만 바뀌고, 다음 줄이 「·」로 시작하지 않는다. 글자는 techLine과 같다.
+function TechNames({ names }: { names: string[] }) {
+  const last = names.length - 1;
+  return names.map((name, i) => (
+    <Fragment key={name}>
+      {i > 0 && " "}
+      <span className="whitespace-nowrap">{i < last ? `${name}${TECH_SEPARATOR.trimEnd()}` : name}</span>
+    </Fragment>
+  ));
+}
 
 // 첫 화면의 증거 목록 (docs/02-ia.md 홈 1). 번호는 아래 서비스 카드와 같고, 이름을 누르면 그 카드로 내려간다.
 // 모바일은 이름 줄 오른쪽에 주소를, 데스크톱은 설명 아래에 주소를 둔다. 읽는 순서는 둘 다 이름, 설명, 주소다.
@@ -62,17 +77,26 @@ export function ServiceList({ services }: { services: ServiceItem[] }) {
                 </a>
               </div>
               {/* 설명, 층마다의 기술 줄(보이지 않음), 쓴 기술을 한 칸에 겹친다. 칸 높이는 그중 가장 높은 줄이다.
-                  쓴 기술이 보이는 동안 설명은 자리만 남는다. 그래서 층을 눌러도 목록 높이가 바뀌지 않는다. */}
+                  쓴 기술이 보이는 동안 설명은 자리만 남는다. 그래서 층을 눌러도 목록 높이가 바뀌지 않는다.
+                  다른 서비스의 줄은 데스크톱에서만 자리를 잡는다. 휴대폰에서도 잡으면 줄 하나가 두 줄이 될 때 세 칸이 모두 길어진다. */}
               <div className="grid content-start [grid-area:line] *:col-start-1 *:row-start-1">
                 <p className="text-xs leading-[1.45] text-muted group-data-[state=hit]:invisible md:text-sm lg:leading-[1.5]">
                   {service.line}
                 </p>
                 {service.techLines.map((line) => (
-                  <p key={line} aria-hidden="true" className={`invisible ${TECH_LINE}`}>
-                    {line}
+                  <p
+                    key={line}
+                    aria-hidden="true"
+                    className={`invisible ${TECH_LINE} ${service.ownTechLines.includes(line) ? "" : "hidden lg:block"}`}
+                  >
+                    <TechNames names={line.split(TECH_SEPARATOR)} />
                   </p>
                 ))}
-                {state === "hit" && <p className={`text-accent ${TECH_LINE}`}>{techLine(used)}</p>}
+                {state === "hit" && (
+                  <p className={`text-accent ${TECH_LINE}`}>
+                    <TechNames names={used} />
+                  </p>
+                )}
               </div>
               <ExternalLink
                 href={service.href}
