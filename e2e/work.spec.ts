@@ -174,11 +174,25 @@ test("사이트에만 남긴 상세가 보이고, 첫 칸이 문장인 표는 �
   const lotto = page.locator("#lotto-ai");
   await expect(lotto.getByRole("heading", { level: 3, name: "로그는 NoSQL인 MongoDB에 분리해서 저장했습니다" })).toBeVisible();
   await expect(lotto.getByRole("heading", { level: 3, name: "개발 모드에서 등급별 계정을 선택해 바로 테스트하게 했습니다" })).toBeVisible();
-  // 결정 표 셋(Jake English 표는 첫 칸이 짧아도 머리글로 고른다). 스킬 표, 문제와 처리 표는 이름표라 붙지 않는다
+  // 결정 표 셋(Jake English 표는 첫 칸이 짧아도 머리글로 고른다)과 Recueve의 검색 지표 표(첫 칸 뒤가 모두 수치).
+  // 스킬 표, 문제와 처리 표는 이름표라 붙지 않는다
   const tables = page.locator("main .md-table.md-long-first");
-  await expect(tables).toHaveCount(3);
+  await expect(tables).toHaveCount(4);
   await expect(page.locator("#jake-english .md-table.md-long-first td").first()).toHaveCSS("white-space", "normal");
   await expect(tables.first().locator("td").first()).toHaveCSS("white-space", "normal");
+});
+
+test("수치 표는 좁은 화면에서도 옆으로 넘기지 않고 수치가 다 보인다", async ({ page }) => {
+  await page.goto("/work");
+  const table = page.locator("#recueve .md-table.md-numeric");
+  await expect(table).toHaveCount(1);
+  await expect(table.locator("td").first()).toHaveCSS("white-space", "normal");
+  // 상자 안에서 넘치지 않고, 마지막 수치 칸이 상자 안에 있다
+  const { client, scroll } = await table.evaluate((el) => ({ client: el.clientWidth, scroll: el.scrollWidth }));
+  expect(scroll).toBeLessThanOrEqual(client);
+  const box = (await table.boundingBox())!;
+  const last = (await table.locator("tbody tr").first().locator("td").last().boundingBox())!;
+  expect(last.x + last.width).toBeLessThanOrEqual(box.x + box.width + 1);
 });
 
 test("보시는 방법은 한눈에 보기 표의 안내를 그대로 그린다", async ({ page }) => {

@@ -289,6 +289,19 @@
     width: 40%;
     white-space: normal;
   }
+  /*
+    수치 표(md-numeric, 첫 칸 뒤가 모두 수치인 표). 수치 칸은 짧아 표가 좁은 화면 폭에 들어가므로 표의 최소 폭을 풀고,
+    수치와 그 머리글은 끊지 않고, 첫 칸은 2/5로 묶지 않고 남는 폭을 쓴다. 넓은 화면에서는 전과 같은 모양이다.
+  */
+  .md .md-numeric table {
+    min-width: 0;
+  }
+  .md .md-numeric td:first-child {
+    width: auto;
+  }
+  .md .md-numeric :is(th, td):not(:first-child) {
+    white-space: nowrap;
+  }
 
   /* "보시는 방법"처럼 상자 안의 짧은 글 */
   .md-note {
