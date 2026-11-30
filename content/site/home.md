@@ -13,16 +13,17 @@ layers:
         usedBy: [recueve, prowith, lotto-ai]
       - name: React
         usedBy: [recueve, prowith, lotto-ai]
+        detailOnly: true
       - name: Tailwind
         usedBy: [recueve, prowith, lotto-ai]
       - name: shadcn/ui
         usedBy: [recueve, prowith, lotto-ai]
+        detailOnly: true
       - name: D3.js
         usedBy: [prowith]
         detailOnly: true
       - name: React Native
         usedBy: [recueve]
-        detailOnly: true
       - name: Expo
         usedBy: [recueve]
         detailOnly: true
@@ -89,9 +90,9 @@ layers:
     items:
       - name: Claude Code
         usedBy: [recueve, prowith, lotto-ai]
-      - name: Codex
-        usedBy: [recueve]
       - name: Claude API
+        usedBy: [recueve]
+      - name: Codex
         usedBy: [recueve]
       - name: Gemini
         usedBy: [recueve]
