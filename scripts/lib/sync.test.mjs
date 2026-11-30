@@ -376,36 +376,68 @@ describe("허용 목록 밖은 읽지 않는다", () => {
 
 describe("포트폴리오 동기화 규칙 (scripts/sync.config.mjs)", () => {
   const rules = config.files.find((f) => f.output === "portfolio.md").transforms;
+  // 원본의 차례: 프로젝트마다 기술적 결정 표가 있고(GENYS Lotto AI는 없음), 프로젝트 상세 끝과 다음 장 사이에 구분선이 있다.
   const SOURCE = [
-    "### 2-1. Recueve - 하나",
+    "## 2. 프로젝트 상세",
     "",
-    "본문 하나",
-    "",
-    "### 2-2. ProWith - 둘",
-    "",
-    "본문 둘",
-    "",
-    "### 2-3. GENYS Lotto AI - 셋",
-    "",
-    "본문 셋",
-    "",
-    "### 2-4. Jake English - 넷",
+    "### 2-1. Jake English - 넷",
     "",
     "본문 넷",
     "",
+    "#### 기술적 결정",
+    "",
+    "표 넷",
+    "",
+    "### 2-2. Recueve - 하나",
+    "",
+    "본문 하나",
+    "",
+    "#### 기술적 결정",
+    "",
+    "표 하나",
+    "",
+    "### 2-3. ProWith - 둘",
+    "",
+    "본문 둘",
+    "",
+    "#### 기술적 결정",
+    "",
+    "표 둘",
+    "",
+    "### 2-4. GENYS Lotto AI - 셋",
+    "",
+    "본문 셋",
+    "",
+    "---",
+    "",
+    "## 3. AI 활용 - 개발",
+    "",
+    "---",
+    "",
   ].join("\n");
 
-  test("빠진 상세를 프로젝트마다 다음 제목 앞에 끼운다", () => {
+  test("빠진 상세를 ProWith는 기술적 결정 표 앞에, GENYS Lotto AI는 불릿 뒤 구분선 앞에 끼운다", () => {
     const lines = applyTransforms(SOURCE, rules).split("\n");
     const at = (prefix, from = 0) => lines.findIndex((l, i) => i >= from && l.startsWith(prefix));
     const decisions = lines.flatMap((l, i) => (l === "#### 기술적 결정" ? [i] : []));
-    assert.equal(decisions.length, 2);
-    assert.ok(decisions[0] > at("본문 하나") && decisions[0] < at("### 2-2. ProWith"));
-    assert.ok(decisions[1] > at("본문 둘") && decisions[1] < at("### 2-3. GENYS Lotto AI"));
-    assert.ok(at("**쇼핑몰** - 설정으로 켜는 옵션") > at("본문 둘") && at("**쇼핑몰** - 설정으로 켜는 옵션") < decisions[1]);
+    assert.equal(decisions.length, 3, "기술적 결정 제목은 원본의 세 개뿐이다");
+
+    const shop = at("**쇼핑몰** - 설정으로 켜는 옵션");
+    const prowithDecision = decisions[2];
+    assert.ok(shop > at("본문 둘") && shop < prowithDecision);
+    assert.ok(at("**백엔드·회원 시스템**") < prowithDecision);
+
     const mongo = at("#### 로그는 NoSQL인 MongoDB에 분리해서 저장했습니다");
-    assert.ok(mongo > at("본문 셋") && mongo < at("### 2-4. Jake English"));
-    assert.ok(at("#### 개발 모드에서 등급별 계정을 선택해 바로 테스트하게 했습니다") > mongo);
+    const rule = at("---", at("본문 셋"));
+    assert.ok(mongo > at("본문 셋") && mongo < rule);
+    assert.ok(at("**인프라** - ") > mongo && at("**인프라** - ") < rule);
+    assert.ok(rule < at("## 3. AI 활용 - 개발"));
+  });
+
+  test("Jake English와 Recueve 절은 원본 그대로 둔다", () => {
+    const out = applyTransforms(SOURCE, rules);
+    const part = (text) => text.slice(text.indexOf("### 2-1."), text.indexOf("### 2-3."));
+    assert.equal(part(out), part(SOURCE));
   });
 
   test("끼운 글에 원문 이미지와 인쇄용 묶음이 없다", () => {
@@ -414,8 +446,13 @@ describe("포트폴리오 동기화 규칙 (scripts/sync.config.mjs)", () => {
   });
 
   test("끼울 자리가 없거나 끼울 글의 첫 줄이 원본에 이미 있으면 멈춘다", () => {
-    assert.throws(() => applyTransforms(SOURCE.replace("### 2-3. GENYS Lotto AI - 셋", "### 다른 제목"), rules), SyncError);
-    assert.throws(() => applyTransforms(SOURCE.replace("본문 하나", "#### 기술적 결정"), rules), SyncError);
+    assert.throws(() => applyTransforms(SOURCE.replace("### 2-4. GENYS Lotto AI - 셋", "### 다른 제목"), rules), SyncError);
+    assert.throws(() => applyTransforms(SOURCE.replace("#### 기술적 결정\n\n표 둘", "표 둘"), rules), SyncError);
+    assert.throws(() => applyTransforms(SOURCE.replace("본문 셋\n\n---", "본문 셋"), rules), SyncError);
+    const firstLines = rules.map((r) => r.body.split("\n")[0]);
+    for (const first of firstLines) {
+      assert.throws(() => applyTransforms(SOURCE.replace("본문 넷", first), rules), /이미 원본에 있습니다/, first);
+    }
   });
 
   test("규칙마다 이유가 있다", () => {

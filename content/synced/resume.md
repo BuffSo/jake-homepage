@@ -50,11 +50,11 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 ### Backend
 
-`TypeScript` `Node.js` `NestJS` `Express` `JWT` `Passport` `i18n`
+`TypeScript` `Node.js` `NestJS` `Express` `JWT` `Passport` `i18n` `Python`
 
 ### Frontend
 
-`React` `Next.js` `JavaScript` `HTML5` `CSS` `Tailwind`
+`React` `Next.js` `React Query` `JavaScript` `Tailwind`
 
 ### Database
 
@@ -62,7 +62,7 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 ### Infra · AI
 
-`AWS` `Docker` `Git` `GitHub` `Winston` `Claude Code` `MCP`
+`AWS` `Docker` `Git` `GitHub` `Winston` `Claude Code` `Claude API`
 
 ---
 
@@ -81,21 +81,16 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 **풀스택 엔지니어** | 2026.03 ~ 2026.05
 
-> 취향이 맞는 이웃을 이어 주는 SNS recoeve의 신규 구축을 사업 기획·설계부터 개발까지 주도
+> 취향이 맞는 이웃을 이어 주는 SNS recoeve의 신규 서비스를 설계부터 풀스택 개발·배포까지 수행
 
-**서비스 개발**
 - 레거시 Java(Vert.x) 서비스를 대체할 신규 서비스를 NestJS + Next.js 모노레포로 풀스택 개발
 - JWT·RBAC 기반 인증·권한 시스템, 카테고리 분류 체계, 유보어(브랜드명 예약) 기능 설계·구현
 - BullMQ 워커를 별도 앱으로 분리해 이메일 인증 발송 등 비동기 작업 처리
 - MySQL(Prisma ORM)·Redis 데이터 계층 설계, RESTful API로 프론트엔드와 통신 구조 구현
 - AWS에 Docker 컨테이너 기반 배포 체계 구성, GitHub Actions CI/CD 파이프라인 구축
 - UX 개선안 수립 및 신규 랜딩페이지 기획·제작 (Next.js 16, Three.js 인터랙션)
-
-**사업 기획**
 - 기존 서비스(recoeve.net)의 UX 진입장벽과 광고 의존적 수익구조 등 문제를 진단하고 신규 구축 방향 수립
-- 비즈니스 기획안 작성 - 3S(Slow·Sexy·Sincere) 브랜드 철학 정립, 타겟·포지셔닝 및 기술 전환 로드맵 설계
 - 광고 외 수익 모델 다각화 설계 - 구독, 큐레이터 수익화, RecoToken 등 단계별 수익화 로드맵
-- 법인 사업화 전략 및 IR 투자안내서, 사업 포트폴리오·지식재산 전략 문서 작성
 
 ---
 
@@ -134,18 +129,13 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 **풀스택 엔지니어** | 2021.03 ~ 2022.12
 
-> PHP·그누보드 기반 MLM 커머스 솔루션을 개발·상용화하면서, 계약·정산·쇼핑몰 운영 등 경영 실무를 직접 담당
+> PHP·그누보드 기반 MLM 커머스 솔루션을 개발·상용화하고, 쇼핑몰 운영까지 직접 담당
 
-**서비스 개발**
 - 그누보드 기반 맞춤형 MLM 시스템 구축 - 사용자 계층 구조, 정산·수당 계산, 회원 관리
 - 일/주/15일/월 마감·마감 취소·재마감을 지원하는 로그 기반 마감 관리 시스템(변경 이력 추적)
 - 관리자 시스템 - 매출 분석·수익 정산·회원 관리, OrgChart 조직도·chart.js 대시보드 시각화
 - 공공 API(공휴일 등)를 연동해 정산·업무 프로세스 자동화
 - 쇼핑몰 웹사이트 개발, 제주 주민자치 미니 박람회 온라인 전시회 시스템 구축
-
-**경영지원·운영**
-- 견적서·계약서 작성과 계약 체결(직인 날인·관리)
-- 세금계산서 발행과 매출 정산
 - 네이버 스마트스토어 운영 - 상품 등록, 상세페이지 제작, 주문 처리, 고객 응대(CS)
 - 네이버 쇼핑 검색 결과 목록에서 검색어별 내 상품 노출 순위를 찾아 주는 순위 확인 크롤러 개발
 

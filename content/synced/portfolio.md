@@ -24,16 +24,96 @@
 <colgroup><col style="width:17%"><col style="width:33%"><col style="width:50%"></colgroup>
 <thead><tr><th>프로젝트</th><th>무엇인가</th><th>보시는 방법</th></tr></thead>
 <tbody>
+<tr><td><a href="https://youtu.be/SrAWg5lS0lQ"><strong>Jake English</strong></a><br>풀스택 (개인)<br>2026.11</td><td>상황을 정해 AI 선생님과 대화하는 영어 말하기 연습 앱<br><strong>FastAPI 서버 + React Native 앱 + Claude API</strong></td><td>제 맥에서 서버를 돌리는 개인용 앱이라 소개 영상 <a href="https://youtu.be/SrAWg5lS0lQ">https://youtu.be/SrAWg5lS0lQ</a> 과 공개 저장소 <a href="https://github.com/BuffSo/jake-english">https://github.com/BuffSo/jake-english</a> 로 보실 수 있습니다</td></tr>
 <tr><td><a href="https://recueve.com"><strong>Recueve</strong></a><br>풀스택 (개인)<br>2026.09~10</td><td>흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼<br><strong>LLM 파이프라인 기반 콘텐츠 메타데이터 자동 생성</strong></td><td>회원가입하시면 링크 주소만 넣어 AI가 설명과 카테고리를 채워 주는 기록(레코)을 직접 만들어 보실 수 있습니다(가입 시 AI 크레딧 30개 지급)</td></tr>
-<tr><td><a href="https://prowith.kr"><strong>ProWith</strong></a><br>풀스택 (프리랜서)<br>2025.12~2026.02</td><td>보상플랜과 쇼핑몰을 설정으로 켜고 끄는 MLM 정산 솔루션 (멀티테넌트)</td><td>오른쪽 위 <code>로그인</code> → <code>DEMO Login</code>에서 가입 없이 <code>일반회원</code>으로 주문을, <code>시스템 관리자</code>로 모든 설정 기능을 보실 수 있습니다. 마감 결과는 시드 데이터로 정산을 실제로 돌려 나온 값입니다</td></tr>
-<tr><td><a href="https://lotto.genys.kr"><strong>GENYS Lotto AI</strong></a><br>풀스택 (개인)<br>2025.10~11</td><td>로또 추첨 데이터 기반 통계 분석 + AI 예측 서비스<br><strong>분석 API 966ms → 31ms · 예측 API 10초 → 2초</strong></td><td>회원가입 후 이용하실 수 있습니다</td></tr>
-<tr><td><a href="https://youtu.be/SrAWg5lS0lQ"><strong>Jake English</strong></a><br>풀스택 (개인)<br>2026.11</td><td>상황을 정해 AI 선생님과 대화하는 영어 말하기 연습 앱<br><strong>Claude Code로 닷새 남짓 동안 PR 78개 머지</strong></td><td>제 맥에서 서버를 돌리는 개인용 앱이라 <a href="https://youtu.be/SrAWg5lS0lQ">소개 영상</a>(3분 17초, 1:42부터 시연)과 <a href="https://github.com/BuffSo/jake-english">공개 저장소</a>로 보실 수 있습니다</td></tr>
+<tr><td><a href="https://prowith.kr"><strong>ProWith</strong></a><br>풀스택 (프리랜서)<br>2025.12~2026.02</td><td>보상플랜과 쇼핑몰을 설정으로 켜고 끄는 MLM 정산 솔루션<br><strong>멀티테넌트 구조로 신규 업체를 명령 한 번에 셋업</strong></td><td>오른쪽 위 <code>로그인</code> → <code>DEMO Login</code>에서 가입 없이 <code>일반회원</code>으로 주문을, <code>시스템 관리자</code>로 모든 설정 기능을 보실 수 있습니다. 마감 결과는 시드 데이터로 정산을 실제로 돌려 나온 값입니다</td></tr>
+<tr><td><a href="https://lotto.genys.kr"><strong>GENYS Lotto AI</strong></a><br>풀스택 (개인)<br>2025.10~11</td><td>로또 추첨 데이터 기반 통계 분석 + AI 예측 서비스<br><strong>분석 API 966ms → 31ms · 예측 API 10초 → 2초</strong></td><td>현황과 각종 통계는 가입 없이 보실 수 있고, 성능 분석과 예측은 회원가입 후 이용하실 수 있습니다</td></tr>
 </tbody>
 </table>
 
 ## 2. 프로젝트 상세
 
-### 2-1. Recueve - 콘텐츠 큐레이션 플랫폼
+### 2-1. Jake English - 영어 말하기 연습 앱
+
+2026.11 | 개인 프로젝트 (풀스택) | 🔗 https://youtu.be/SrAWg5lS0lQ (소개 영상) · https://github.com/BuffSo/jake-english (공개 저장소)
+
+`React Native` `Expo` `TypeScript` `Python` `FastAPI` `whisper.cpp` `Qwen3-TTS` `Claude API` `Tailscale`
+
+> 해 보고 싶은 상황을 직접 정해 AI 선생님과 영어로 대화하고, 말할 때마다 평가받는 연습 앱입니다. 제가 쓰려고 만들었습니다.
+
+구성 - 폰 앱은 화면과 녹음, 재생만 하고, 받아쓰기와 목소리는 집의 맥에서 만듭니다. Claude API에는 글만 보냅니다.
+
+<div class="fig">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" role="img" aria-label="Jake English 구성도: 안드로이드 폰의 Expo 앱이 Tailscale 개인 망으로 집의 맥 서버에 붙고, 맥에서 whisper.cpp 받아쓰기와 Qwen3-TTS 목소리를 만들며, Claude API에는 글만 보낸다" style="width:100%;max-width:600px;height:auto;display:block;margin:0.75rem auto;">
+<defs><marker id="je-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<rect x="0.5" y="0.5" width="699" height="269" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+<g stroke-width="1.2">
+<rect x="200" y="14" width="330" height="242" rx="10" fill="#f9fafb" stroke="#111827"/>
+<rect x="16" y="100" width="140" height="70" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+<rect x="222" y="100" width="136" height="70" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+<rect x="386" y="44" width="128" height="48" rx="8" fill="#ecfdf5" stroke="#059669"/>
+<rect x="386" y="106" width="128" height="48" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+<rect x="386" y="168" width="128" height="48" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+<rect x="556" y="100" width="128" height="70" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+</g>
+<g stroke="#6b7280" stroke-width="1.3" fill="none" marker-end="url(#je-a)">
+<line x1="158" y1="135" x2="220" y2="135" marker-start="url(#je-a)"/>
+<line x1="358" y1="118" x2="384" y2="72"/>
+<line x1="358" y1="132" x2="384" y2="130"/>
+<line x1="358" y1="150" x2="384" y2="190"/>
+<path d="M290,170 L290,236 L620,236 L620,172"/>
+</g>
+<text x="214" y="36" font-size="12" font-weight="600" fill="#111827">집의 맥 (launchd로 상시 실행)</text>
+<g text-anchor="middle" font-size="12.5" font-weight="600" fill="#111827">
+<text x="86" y="126">폰 (안드로이드)</text>
+<text x="290" y="126">맥 서버</text>
+<text x="450" y="65">받아쓰기</text>
+<text x="450" y="127">목소리 셋</text>
+<text x="450" y="189">기록과 녹음</text>
+<text x="620" y="126">Claude API</text>
+</g>
+<g text-anchor="middle" font-size="11" fill="#4b5563">
+<text x="86" y="143">Expo 앱</text><text x="86" y="158">화면 · 녹음 · 재생</text>
+<text x="290" y="143">Python · FastAPI</text><text x="290" y="158">토큰 인증</text>
+<text x="450" y="81">whisper.cpp</text>
+<text x="450" y="143">Qwen3-TTS 복제</text>
+<text x="450" y="205">앱 데이터 폴더</text>
+<text x="620" y="143">대본 · 평가</text><text x="620" y="158">대화 · 통역 · 추천</text>
+</g>
+<g font-size="10.5" fill="#6b7280">
+<text x="189" y="127" text-anchor="middle">Tailscale</text>
+<text x="189" y="153" text-anchor="middle">개인 망</text>
+<text x="300" y="231">글만 보냄 · 녹음은 맥 밖으로 나가지 않음</text>
+</g>
+</svg>
+
+<sub>Jake English 구성도. 폰은 Tailscale 개인 망으로 집의 맥에 붙고, 녹음은 맥 밖으로 나가지 않습니다.</sub>
+
+</div>
+
+- 대화 연습 - 상황을 고르거나 직접 쓰면 대본이 나옵니다. 라이언이 영어로 말하면 제 대사를 소리 내 말하고, 맥이 받아쓴 말을 대사와 견줘 다르게 들린 낱말과 소리 내는 법을 한국어로 짚어 줍니다
+- 자유 대화 - 대본 없이 이야기하다 막히면 통역사 소희가 라이언이 묻는 뜻과 답의 첫마디를 알려 줍니다. 끝나면 고칠 곳을 하나씩 보여 줍니다
+- 복습 - 지난 대화를 같은 대본으로 다시 하고 처음 녹음과 지금 녹음을 견줘 듣습니다. 맥에 쌓인 기록으로 만들어 Claude를 다시 부르지 않습니다
+- 목소리 - 선생님 라이언, 통역사 소희, 진행자 제이크의 목소리를 맥에서 Qwen3-TTS로 만듭니다. 제이크는 제 목소리를 복제했습니다
+
+#### 기술적 결정
+
+<div class="split">
+
+| 결정 | 이유 |
+|---|---|
+| 음성 처리는 맥에서, 폰은 화면 · 녹음 · 재생만 | 맥에서 받아쓰기(whisper.cpp)와 음성 합성(Qwen3-TTS)을 처리해 폰 앱을 가볍게 유지합니다. API 키도 맥에만 둡니다 |
+| 녹음은 맥 밖으로 보내지 않음 | Claude API에는 받아쓴 글과 대화 글만 보냅니다. 녹음·목소리 파일과 목소리 특징값은 맥 밖으로 보내지 않습니다 |
+| Tailscale 개인 망으로 연결 | 서버를 인터넷에 열지 않고 집 안팎에서 같은 주소로 접속합니다. 개인 망에 연결한 기기도 토큰으로 인증합니다 |
+| 기능마다 모델을 견줘 고름 | 통역·평가·상황 추천에 같은 입력을 번갈아 넣어 Haiku와 Sonnet의 품질·응답 시간·비용을 비교했습니다. Sonnet이 확실히 나았던 상황 추천만 바꿨습니다 |
+| 라이언의 말은 첫 문장부터 목소리로 | 평가와 대화에서 Claude 답변을 받는 대로 첫 문장부터 라이언 목소리로 들려줍니다 |
+| 목록 상황은 대본을 미리 써 둠 | 상황을 고를 때마다 대본을 생성하느라 시작이 늦었습니다. 목록에서 고르면 Claude 호출 없이 바로 시작합니다 |
+
+</div>
+
+
+### 2-2. Recueve - 콘텐츠 큐레이션 플랫폼
 
 2026.09 ~ 2026.10 | 개인 프로젝트 (풀스택) | 🔗 https://recueve.com
 
@@ -45,7 +125,6 @@
 - 인증·권한 - JWT(RS256) 액세스·리프레시 토큰 · Role/Tier 기반 RBAC · Google/Kakao OAuth · bcrypt · Redis 단기 토큰으로 이메일 인증·비밀번호 재설정(TTL 자동 만료). 토큰은 **웹은 HttpOnly 쿠키, 브라우저 확장·모바일은 Bearer 헤더**로 나눠 받습니다
 - 백엔드 설계 - 컨트롤러/서비스/리포지토리 계층 분리 · Swagger 자동 문서화 · throttler 기반 Rate Limiting · Winston 구조화 로깅
 - 도메인 설계 - **재귀 CTE 기반 계층 카테고리** · 캐노니컬 자동매핑 · 사이드바 캐시 동기화로 트리 일관성 유지
-- 예약 표시이름 - username과 displayName을 나누고, 브랜드명·일반명사는 예약해 두었다가 사용자 신청을 관리자 심사로 배정합니다(상태 머신)
 - 프론트엔드 - Next.js 16(App Router) + React Query + Tailwind/shadcn, 다국어(i18n) 구조(한·영 적용, 13개 언어 확장 가능), Vercel 배포
 
 <div class="fig">
@@ -108,16 +187,22 @@
 
 </div>
 
-
 #### 기술적 결정
+
+<div class="split">
 
 | 결정 | 이유 |
 |---|---|
-| EC2 한 대에 Nginx·백엔드·워커·Redis·MySQL을 **Docker 컨테이너 5개**로 | RDS 비용을 줄이려고 본인 AWS 계정의 서버 한 대에 모았습니다. 대신 **DB는 매일 S3로 백업**해 30일 보관합니다 |
-| 무거운 처리를 **워커 앱으로 분리** | 자막 추출과 LLM 호출이 API 응답을 붙잡지 않게 BullMQ 큐로 넘기고, 결과와 환불은 `internal webhook`으로 받습니다 |
-| GitHub Actions에서 **OIDC로 AWS 인증** | 장기 액세스 키 없이 ECR 이미지를 빌드해 백엔드·워커를 자동 배포합니다 |
+| EC2 한 대에 Nginx·백엔드·워커·Redis·MySQL을 Docker 컨테이너 5개로 | RDS 비용을 줄이려고 제 AWS 계정의 EC2 한 대에 모았습니다. DB는 매일 S3에 백업해 30일간 보관합니다 |
+| 무거운 처리를 워커 앱으로 분리 | API 응답이 늦어지지 않도록 자막 추출과 LLM 호출을 BullMQ 큐에 넣습니다. 결과와 환불은 `internal webhook`으로 받습니다 |
+| 토큰을 HttpOnly 쿠키(웹)와 Bearer(확장·모바일)로 이원화 | 웹 토큰은 스크립트가 읽을 수 없는 HttpOnly 쿠키에 담습니다. 브라우저 확장과 모바일은 Bearer 헤더를 씁니다 |
+| GitHub Actions에서 OIDC로 AWS 인증 | 장기 액세스 키 없이 ECR 이미지를 빌드해 백엔드·워커를 자동 배포합니다 |
+| 표시 이름 예약 - username/displayName 분리와 상태 머신 | 브랜드명과 일반명사를 예약해 두고 사용자 신청은 관리자가 심사하도록 합니다 |
 
-### 2-2. ProWith - MLM 정산 솔루션
+</div>
+
+
+### 2-3. ProWith - MLM 정산 솔루션
 
 2025.12 ~ 2026.02 | 프리랜서 프로젝트 (풀스택) | 🔗 https://prowith.kr
 
@@ -193,7 +278,6 @@
 
 </div>
 
-
 **쇼핑몰** - 설정으로 켜는 옵션이고, 정산 로직은 건드리지 않고 붙였습니다.
 
 - 무통장입금(관리자 입금확인, 금액 불일치 시 재확인)·쇼핑포인트 결제, 결제 기록을 주문과 분리해 PG 추가에 대비
@@ -212,14 +296,20 @@
 
 #### 기술적 결정
 
+<div class="split">
+
 | 결정 | 이유 |
 |---|---|
-| **단일 코드베이스** + 업체별 초기 설정값 | 업체마다 보상플랜이 달라도 코드를 나누지 않고, 만들어 둔 기능 중 필요한 것만 켭니다. 새 수당이 필요해지면 종류가 늘어나는 구조입니다 |
-| EC2 한 대에 **업체별 백엔드 컨테이너**, RDS 한 대에서 **Database만 업체별로 분리** | 업체 데이터는 섞이지 않게 나누고, Nginx가 `api.{도메인}`으로 업체 컨테이너에 보냅니다. 프론트는 업체별 Vercel 프로젝트입니다 |
-| **결제완료 때만 매출 생성** | 쇼핑몰 주문이 기존 마감으로 그대로 이어지고, 입금대기 주문은 정산에 닿지 않습니다. 결제 기록은 주문과 분리해 PG 추가에 대비했습니다 |
-| 업체별 **GitHub Actions 파이프라인** | 업체마다 신규 구축·초기화 재배포 같은 배포 모드를 따로 돌리고, 신규 업체는 하네스 스킬 `new-tenant` 명령 한 번으로 셋업합니다 |
+| 단일 코드베이스와 업체별 초기 설정값 | 보상플랜이 달라도 같은 코드에서 업체에 필요한 기능만 켭니다. 새 수당이 필요하면 수당 종류를 추가합니다 |
+| EC2 한 대에 업체별 백엔드 컨테이너, RDS 한 대에 업체별 DB만 분리 | 업체별 데이터를 나누고 Nginx로 `api.{도메인}` 요청을 해당 컨테이너에 보냅니다. 프론트는 업체별 Vercel 프로젝트로 구성합니다 |
+| 결제 완료 후에만 매출 생성 | 결제한 주문은 기존 마감에 반영하고 입금 대기 주문은 정산에서 제외합니다. PG를 추가할 때를 대비해 결제 기록은 주문과 분리했습니다 |
+| DB 잠금(advisory lock)으로 같은 회원의 주문·결제·취소 직렬화 | 포인트 이중 차감과 중복 매출을 막습니다 |
+| 업체별 GitHub Actions 파이프라인 | 업체별로 신규 구축·초기화 재배포 등 배포 모드를 따로 실행합니다. 새 업체는 하네스 스킬 `new-tenant` 명령 한 번으로 셋업합니다 |
 
-### 2-3. GENYS Lotto AI - 통계 분석 + AI 예측
+</div>
+
+
+### 2-4. GENYS Lotto AI - 통계 분석 + AI 예측
 
 2025.10 ~ 2025.11 | 개인 프로젝트 (풀스택) | 🔗 https://lotto.genys.kr
 
@@ -326,73 +416,6 @@
 - 🔒 **프로덕션 차단을 두 겹으로 걸었습니다** - 컴포넌트가 `NODE_ENV !== 'development'`면 **렌더 자체를 하지 않고**, `/api/dev/*` 라우트도 같은 조건으로 **403**을 돌려줍니다. **화면만 숨기면 엔드포인트는 그대로 열려 있기 때문**입니다
 
 **인프라** - Vercel + Supabase(PostgreSQL) · Upstash Redis · MongoDB Atlas · AWS Lambda·EventBridge · Vercel CI/CD
-
-### 2-4. Jake English - 영어 말하기 연습 앱
-
-2026.11 | 개인 프로젝트 (풀스택) | 🔗 https://youtu.be/SrAWg5lS0lQ (소개 영상) · https://github.com/BuffSo/jake-english (공개 저장소)
-
-`React Native` `Expo` `TypeScript` `Python` `FastAPI` `whisper.cpp` `Qwen3-TTS` `Claude API` `Tailscale`
-
-> 해 보고 싶은 상황을 직접 정해 AI 선생님과 영어로 대화하고, 말할 때마다 평가받는 연습 앱입니다. 제가 쓰려고 만들었습니다.
-
-구성 - 폰 앱은 화면과 녹음, 재생만 하고, 받아쓰기와 목소리는 집의 맥에서 만듭니다. Claude API에는 글만 보냅니다.
-
-<div class="fig">
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" role="img" aria-label="Jake English 구성도: 안드로이드 폰의 Expo 앱이 Tailscale 개인 망으로 집의 맥 서버에 붙고, 맥에서 whisper.cpp 받아쓰기와 Qwen3-TTS 목소리를 만들며, Claude API에는 글만 보낸다" style="width:100%;max-width:600px;height:auto;display:block;margin:0.75rem auto;">
-<defs><marker id="je-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
-<rect x="0.5" y="0.5" width="699" height="269" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
-<g stroke-width="1.2">
-<rect x="200" y="14" width="330" height="242" rx="10" fill="#f9fafb" stroke="#111827"/>
-<rect x="16" y="100" width="140" height="70" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
-<rect x="222" y="100" width="136" height="70" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
-<rect x="386" y="44" width="128" height="48" rx="8" fill="#ecfdf5" stroke="#059669"/>
-<rect x="386" y="106" width="128" height="48" rx="8" fill="#fff7ed" stroke="#ea580c"/>
-<rect x="386" y="168" width="128" height="48" rx="8" fill="#fefce8" stroke="#ca8a04"/>
-<rect x="556" y="100" width="128" height="70" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
-</g>
-<g stroke="#6b7280" stroke-width="1.3" fill="none" marker-end="url(#je-a)">
-<line x1="158" y1="135" x2="220" y2="135" marker-start="url(#je-a)"/>
-<line x1="358" y1="118" x2="384" y2="72"/>
-<line x1="358" y1="132" x2="384" y2="130"/>
-<line x1="358" y1="150" x2="384" y2="190"/>
-<path d="M290,170 L290,236 L620,236 L620,172"/>
-</g>
-<text x="214" y="36" font-size="12" font-weight="600" fill="#111827">집의 맥 (launchd로 상시 실행)</text>
-<g text-anchor="middle" font-size="12.5" font-weight="600" fill="#111827">
-<text x="86" y="126">폰 (안드로이드)</text>
-<text x="290" y="126">맥 서버</text>
-<text x="450" y="65">받아쓰기</text>
-<text x="450" y="127">목소리 셋</text>
-<text x="450" y="189">기록과 녹음</text>
-<text x="620" y="126">Claude API</text>
-</g>
-<g text-anchor="middle" font-size="11" fill="#4b5563">
-<text x="86" y="143">Expo 앱</text><text x="86" y="158">화면 · 녹음 · 재생</text>
-<text x="290" y="143">Python · FastAPI</text><text x="290" y="158">토큰 인증</text>
-<text x="450" y="81">whisper.cpp</text>
-<text x="450" y="143">Qwen3-TTS 복제</text>
-<text x="450" y="205">앱 데이터 폴더</text>
-<text x="620" y="143">대본 · 평가</text><text x="620" y="158">대화 · 통역 · 추천</text>
-</g>
-<g font-size="10.5" fill="#6b7280">
-<text x="189" y="127" text-anchor="middle">Tailscale</text>
-<text x="189" y="153" text-anchor="middle">개인 망</text>
-<text x="300" y="231">글만 보냄 · 녹음은 맥 밖으로 나가지 않음</text>
-</g>
-</svg>
-
-<sub>Jake English 구성도. 폰은 Tailscale 개인 망으로 집의 맥에 붙고, 녹음은 맥 밖으로 나가지 않습니다.</sub>
-
-</div>
-
-- 대화 연습 - 상황을 고르거나 직접 쓰면 대본이 나옵니다. 라이언이 영어로 말하면 제 대사를 소리 내 말하고, 맥이 받아쓴 말을 대사와 견줘 다르게 들린 낱말과 소리 내는 법을 한국어로 짚어 줍니다
-- 자유 대화 - 대본 없이 이야기하다 막히면 통역사 소희가 라이언이 묻는 뜻과 답의 첫마디를 알려 줍니다. 끝나면 고칠 곳을 하나씩 보여 줍니다
-- 복습 - 지난 대화를 같은 대본으로 다시 하고 처음 녹음과 지금 녹음을 견줘 듣습니다. 맥에 쌓인 기록으로 만들어 Claude를 다시 부르지 않습니다
-- 목소리 - 선생님 라이언, 통역사 소희, 진행자 제이크의 목소리를 맥에서 Qwen3-TTS로 만듭니다. 제이크는 제 목소리를 복제했습니다
-- 모델 고르기 - 통역 · 평가 · 상황 추천을 Haiku와 Sonnet에 같은 입력으로 번갈아 묻고 품질, 기다리는 시간, 값을 견줘 **일마다 모델을 골랐습니다**. 추천만 Sonnet이 확실히 나았습니다
-- 첫 문장부터 목소리 - Claude의 답을 다 기다리지 않고, 받는 대로 첫 문장부터 라이언 목소리로 넘깁니다
-
 
 ---
 

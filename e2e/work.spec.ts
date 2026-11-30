@@ -163,9 +163,13 @@ test("그림은 다섯 장이고, 좁은 화면에서는 상자 안에서만 옆
 
 test("사이트에만 남긴 상세가 보이고, 첫 칸이 문장인 표는 첫 칸도 줄을 바꾼다", async ({ page }) => {
   await page.goto("/work");
-  for (const slug of ["recueve", "prowith"]) {
+  for (const slug of ["recueve", "prowith", "jake-english"]) {
     const heading = page.locator(`#${slug}`).getByRole("heading", { level: 3, name: "기술적 결정", exact: true });
     await expect(heading).toBeVisible();
+  }
+  const prowith = page.locator("#prowith");
+  for (const title of ["동적 시스템 설정 엔진", "백엔드·회원 시스템"]) {
+    await expect(prowith.getByText(title, { exact: true })).toBeVisible();
   }
   const lotto = page.locator("#lotto-ai");
   await expect(lotto.getByRole("heading", { level: 3, name: "로그는 NoSQL인 MongoDB에 분리해서 저장했습니다" })).toBeVisible();
@@ -179,7 +183,7 @@ test("보시는 방법은 한눈에 보기 표의 안내를 그대로 그린다"
   await page.goto("/work");
   // 원문 칸의 <code>와 링크가 그대로 보인다
   await expect(page.locator("#prowith .md-note code").filter({ hasText: "DEMO Login" })).toHaveCount(1);
-  await expect(page.locator("#jake-english .md-note").getByRole("link", { name: /소개 영상/ })).toHaveAttribute("target", "_blank");
+  await expect(page.locator("#jake-english .md-note").getByRole("link", { name: "https://youtu.be/SrAWg5lS0lQ" })).toHaveAttribute("target", "_blank");
 });
 
 test("의뢰받아 만든 작업 카드는 사이트 링크가 있거나 없는 이유를 쓰고, 소스 링크는 없다", async ({ page }) => {
