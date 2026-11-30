@@ -14,8 +14,8 @@ import { StackLayers } from "./stack-layers";
 export function Hero() {
   const home = getHome();
   const projects = getProjects();
-  // 데스크톱은 세 서비스의 기술 줄을 모두 겹쳐 둔다. 한 서비스의 줄만 길어도 세 칸이 같은 높이를 잡아 주소 줄이 맞는다.
-  // 휴대폰은 칸이 위아래로 쌓여 맞출 주소 줄이 없으므로, 칸마다 자기 서비스의 줄만 높이를 잡는다(service-list.tsx).
+  // 기술 줄은 보이지 않게 겹쳐 칸 높이를 미리 잡는다. 데스크톱은 세 칸의 주소 줄을 맞추려고 세 서비스의 줄을 모두,
+  // 휴대폰은 맞출 주소 줄이 없어 자기 서비스의 줄만 겹친다. 규칙은 docs/04-motion.md 기술 층에 있다.
   const allTechLines = [...new Set(projects.flatMap((project) => techLines(home.layers, project.slug)))];
   const services: ServiceItem[] = projects.map((project) => ({
     slug: project.slug,

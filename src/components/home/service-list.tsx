@@ -78,7 +78,7 @@ export function ServiceList({ services }: { services: ServiceItem[] }) {
               </div>
               {/* 설명, 층마다의 기술 줄(보이지 않음), 쓴 기술을 한 칸에 겹친다. 칸 높이는 그중 가장 높은 줄이다.
                   쓴 기술이 보이는 동안 설명은 자리만 남는다. 그래서 층을 눌러도 목록 높이가 바뀌지 않는다.
-                  다른 서비스의 줄은 데스크톱에서만 자리를 잡는다. 휴대폰에서도 잡으면 줄 하나가 두 줄이 될 때 세 칸이 모두 길어진다. */}
+                  다른 서비스의 줄은 데스크톱에서만 자리를 잡는다. 휴대폰에서도 잡으면 줄 하나가 길어질 때 세 칸이 모두 길어진다(docs/04-motion.md 기술 층). */}
               <div className="grid content-start [grid-area:line] *:col-start-1 *:row-start-1">
                 <p className="text-xs leading-[1.45] text-muted group-data-[state=hit]:invisible md:text-sm lg:leading-[1.5]">
                   {service.line}
