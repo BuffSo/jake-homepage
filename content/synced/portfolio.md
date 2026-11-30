@@ -1,6 +1,6 @@
 # 소재희 포트폴리오
 
-<style>.split table { break-inside: auto !important; page-break-inside: auto !important; } table.stack td { padding: 0.25rem 0.625rem; } table.stack td:first-child { min-width: 0; } table.glance :is(th, td) { padding: 0.3125rem 0.6875rem; } .fig { break-inside: avoid; page-break-inside: avoid; } .fig p { text-align: center; }</style>
+<style>.split table { break-inside: auto !important; page-break-inside: auto !important; } table.stack td { padding: 0.25rem 0.625rem; } table.stack td:first-child { min-width: 0; } table.glance :is(th, td) { padding: 0.3125rem 0.6875rem; } .fig { break-inside: avoid; page-break-inside: avoid; } .fig p { text-align: center; } .fig { margin-bottom: 1.75rem; }</style>
 
 > **AI를 더해 기술을 비즈니스 가치로 연결하는 풀스택 개발자**
 > AI로 구현하고 검증하는 하네스 엔지니어링으로, 기획부터 개발, 배포까지 혼자서도 끝까지 해냅니다.
@@ -24,8 +24,8 @@
 <colgroup><col style="width:17%"><col style="width:33%"><col style="width:50%"></colgroup>
 <thead><tr><th>프로젝트</th><th>무엇인가</th><th>보시는 방법</th></tr></thead>
 <tbody>
+<tr><td><a href="https://recueve.com"><strong>Recueve</strong></a><br>풀스택 (개인)<br>2026.09~11</td><td>흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼<br><strong>LLM 자동 입력 · RAG 질문하기 · 안드로이드 앱</strong></td><td>회원가입하시면 링크 주소만 넣어 AI가 설명과 카테고리를 채워 주는 기록(레코)을 직접 만들어 보실 수 있습니다(가입 시 AI 크레딧 30개 지급)</td></tr>
 <tr><td><a href="https://youtu.be/SrAWg5lS0lQ"><strong>Jake English</strong></a><br>풀스택 (개인)<br>2026.11</td><td>상황을 정해 AI 선생님과 대화하는 영어 말하기 연습 앱<br><strong>FastAPI 서버 + React Native 앱 + Claude API</strong></td><td>제 맥에서 서버를 돌리는 개인용 앱이라 소개 영상 <a href="https://youtu.be/SrAWg5lS0lQ">https://youtu.be/SrAWg5lS0lQ</a> 과 공개 저장소 <a href="https://github.com/BuffSo/jake-english">https://github.com/BuffSo/jake-english</a> 로 보실 수 있습니다</td></tr>
-<tr><td><a href="https://recueve.com"><strong>Recueve</strong></a><br>풀스택 (개인)<br>2026.09~10</td><td>흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼<br><strong>LLM 파이프라인 기반 콘텐츠 메타데이터 자동 생성</strong></td><td>회원가입하시면 링크 주소만 넣어 AI가 설명과 카테고리를 채워 주는 기록(레코)을 직접 만들어 보실 수 있습니다(가입 시 AI 크레딧 30개 지급)</td></tr>
 <tr><td><a href="https://prowith.kr"><strong>ProWith</strong></a><br>풀스택 (프리랜서)<br>2025.12~2026.02</td><td>보상플랜과 쇼핑몰을 설정으로 켜고 끄는 MLM 정산 솔루션<br><strong>멀티테넌트 구조로 신규 업체를 명령 한 번에 셋업</strong></td><td>오른쪽 위 <code>로그인</code> → <code>DEMO Login</code>에서 가입 없이 <code>일반회원</code>으로 주문을, <code>시스템 관리자</code>로 모든 설정 기능을 보실 수 있습니다. 마감 결과는 시드 데이터로 정산을 실제로 돌려 나온 값입니다</td></tr>
 <tr><td><a href="https://lotto.genys.kr"><strong>GENYS Lotto AI</strong></a><br>풀스택 (개인)<br>2025.10~11</td><td>로또 추첨 데이터 기반 통계 분석 + AI 예측 서비스<br><strong>분석 API 966ms → 31ms · 예측 API 10초 → 2초</strong></td><td>현황과 각종 통계는 가입 없이 보실 수 있고, 성능 분석과 예측은 회원가입 후 이용하실 수 있습니다</td></tr>
 </tbody>
@@ -33,7 +33,110 @@
 
 ## 2. 프로젝트 상세
 
-### 2-1. Jake English - 영어 말하기 연습 앱
+### 2-1. Recueve - 콘텐츠 큐레이션 플랫폼
+
+2026.09 ~ 2026.11 | 개인 프로젝트 (풀스택) | 🔗 https://recueve.com
+
+`NestJS` `Next.js 16` `TypeScript` `Prisma` `MySQL` `Redis` `BullMQ` `Qdrant` `Voyage AI` `Claude API` `React Native` `Expo` `Docker` `AWS`
+
+> 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼. 기획·디자인·개발·인프라·운영을 혼자 맡아 공개한 서비스입니다.
+
+<div class="fig">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 410" role="img" aria-label="Recueve 구성도: Vercel 웹과 안드로이드 앱, EC2 한 대의 Nginx·백엔드·워커·Redis·MySQL·Qdrant 컨테이너, Claude API와 Voyage AI, GitHub Actions와 ECR 배포, S3 백업" style="width:100%;max-width:540px;height:auto;display:block;margin:0.75rem auto;">
+<defs><marker id="rc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<rect x="0.5" y="0.5" width="699" height="409" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+<g stroke-width="1.2">
+<rect x="196" y="20" width="320" height="280" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+<rect x="16" y="40" width="140" height="44" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+<rect x="16" y="120" width="140" height="60" rx="8" fill="#f9fafb" stroke="#111827"/>
+<rect x="16" y="196" width="140" height="48" rx="8" fill="#f9fafb" stroke="#111827"/>
+<rect x="212" y="52" width="132" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<rect x="392" y="52" width="108" height="36" rx="8" fill="#ecfeff" stroke="#0891b2"/>
+<rect x="212" y="112" width="126" height="78" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+<rect x="374" y="112" width="126" height="78" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+<rect x="212" y="236" width="126" height="48" rx="8" fill="#ecfdf5" stroke="#059669"/>
+<rect x="374" y="236" width="126" height="48" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<rect x="540" y="96" width="144" height="44" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+<rect x="540" y="148" width="144" height="42" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+<rect x="540" y="198" width="144" height="48" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+<rect x="16" y="326" width="160" height="62" rx="8" fill="#f9fafb" stroke="#6b7280"/>
+<rect x="236" y="330" width="150" height="54" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+<rect x="540" y="326" width="144" height="62" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+</g>
+<path d="M156,220 L180,220 L180,150" stroke="#6b7280" stroke-width="1.3" fill="none"/>
+<g stroke="#6b7280" stroke-width="1.3" fill="none" marker-end="url(#rc-a)">
+<line x1="86" y1="84" x2="86" y2="118"/>
+<path d="M156,150 L180,150 L180,70 L210,70"/>
+<line x1="275" y1="88" x2="275" y2="110"/>
+<path d="M338,122 L362,122 L362,70 L390,70"/>
+<line x1="446" y1="112" x2="446" y2="90"/>
+<line x1="260" y1="190" x2="260" y2="234"/>
+<path d="M310,190 L310,212 L410,212 L410,234"/>
+<line x1="480" y1="236" x2="480" y2="192"/>
+<line x1="374" y1="152" x2="340" y2="152" stroke-dasharray="4 3"/>
+<line x1="500" y1="118" x2="538" y2="118"/>
+<line x1="500" y1="166" x2="538" y2="166"/>
+<path d="M500,182 L522,182 L522,222 L538,222"/>
+<line x1="176" y1="357" x2="234" y2="357"/>
+<line x1="311" y1="330" x2="311" y2="302"/>
+<path d="M516,280 L612,280 L612,324"/>
+</g>
+<text x="212" y="40" font-size="12" font-weight="600" fill="#b45309">AWS EC2 1대 · Docker 컨테이너 6개</text>
+<g text-anchor="middle" font-size="12.5" font-weight="600" fill="#111827">
+<text x="86" y="58">사용자</text><text x="86" y="140">Vercel</text><text x="86" y="216">안드로이드 앱</text>
+<text x="278" y="68">Nginx · TLS</text><text x="446" y="68">Qdrant</text>
+<text x="275" y="131">백엔드 · NestJS</text><text x="437" y="131">워커 · NestJS</text><text x="275" y="256">MySQL</text><text x="437" y="256">Redis</text>
+<text x="612" y="114">Claude API</text><text x="612" y="165">Voyage AI</text><text x="612" y="218">YouTube · 웹 페이지</text>
+<text x="96" y="346">GitHub Actions</text><text x="311" y="351">Amazon ECR</text><text x="612" y="346">Amazon S3</text>
+</g>
+<g text-anchor="middle" font-size="11" fill="#4b5563">
+<text x="86" y="75">웹 브라우저</text><text x="86" y="156">Next.js 16 프론트</text><text x="86" y="171">recueve.com</text><text x="86" y="233">Expo · Bearer 토큰</text>
+<text x="278" y="82">api.recueve.com</text><text x="446" y="82">벡터 색인</text>
+<text x="275" y="148">인증 · RBAC</text><text x="275" y="163">크레딧 · Prisma</text><text x="275" y="178">질문하기 · SSE</text>
+<text x="437" y="148">yt-dlp 자막 추출</text><text x="437" y="163">AI 자동 입력</text><text x="437" y="178">RAG 색인</text>
+<text x="275" y="273">서비스 데이터</text><text x="437" y="273">BullMQ 큐 · 토큰</text>
+<text x="612" y="130">자동 입력 · 답변 (Haiku)</text><text x="612" y="181">임베딩 voyage-4-large</text><text x="612" y="235">자막 · 설명 · 본문</text>
+<text x="96" y="363">OIDC로 AWS 인증</text><text x="96" y="379">테스트 · 이미지 빌드</text><text x="311" y="368">백엔드 · 워커 이미지</text>
+<text x="612" y="363">MySQL 매일 백업</text><text x="612" y="379">30일 보관</text>
+</g>
+<g font-size="10.5" fill="#6b7280">
+<text x="376" y="64" text-anchor="middle">검색</text><text x="452" y="104">색인</text>
+<text x="356" y="206" text-anchor="middle">작업 적재</text><text x="474" y="226" text-anchor="end">작업 처리</text>
+<text x="356" y="146" text-anchor="middle">환불</text><text x="356" y="168" text-anchor="middle">요청</text>
+<text x="205" y="350" text-anchor="middle">push</text><text x="318" y="320">SSH로 받아 재시작</text><text x="564" y="273" text-anchor="middle">매일 백업</text>
+</g>
+</svg>
+
+<sub>Recueve 구성도. EC2 한 대의 컨테이너 6개, Vercel 웹과 안드로이드 앱, ECR 자동 배포, S3 백업으로 운영합니다. 질문하기는 백엔드가 Voyage로 질문을 임베딩해 Qdrant에서 근거를 찾고 Claude로 답합니다.</sub>
+
+</div>
+
+- 모노레포 - NestJS + Next.js + Expo Turborepo 모노레포로 백엔드/워커/웹/모바일 앱을 나누고, 공유 패키지(zod 스키마·타입)로 프론트·백 검증을 일원화했습니다
+- 인증·권한 - JWT(RS256) 액세스·리프레시 토큰 · Role/Tier 기반 RBAC · Google/Kakao OAuth · bcrypt · Redis 단기 토큰으로 이메일 인증·비밀번호 재설정(TTL 자동 만료). 토큰은 **웹은 HttpOnly 쿠키, 브라우저 확장·모바일은 Bearer 헤더**로 나눠 받습니다
+- 백엔드 설계 - 컨트롤러/서비스/리포지토리 계층 분리 · Swagger 자동 문서화 · throttler 기반 Rate Limiting · Winston 구조화 로깅
+- 도메인 설계 - **재귀 CTE 기반 계층 카테고리** · 캐노니컬 자동매핑 · 사이드바 캐시 동기화로 트리 일관성 유지
+- 프론트엔드 - Next.js 16(App Router) + React Query + Tailwind/shadcn, 다국어(i18n) 구조(한·영 적용, 13개 언어 확장 가능), Vercel 배포
+- RAG 질문하기 - 레코(저장한 링크 기록)의 글과 유튜브 자막을 청크로 나눠 Voyage로 임베딩해 Qdrant에 색인하고, 문장으로 물으면 벡터 검색으로 찾은 근거에 번호를 붙여 Claude가 SSE로 답합니다. 평가 수치는 4절에 있습니다
+- 안드로이드 앱 - Expo(React Native)로 웹 기능을 옮기고, 다른 앱에서 공유한 링크로 바로 등록합니다. 릴리스 키로 서명한 APK를 웹에서 배포하고, 앱 자동 업데이트를 넣었습니다
+
+
+#### 기술적 결정
+
+<div class="split">
+
+| 결정 | 이유 |
+|---|---|
+| EC2 한 대에 Nginx·백엔드·워커·Redis·MySQL·Qdrant를 Docker 컨테이너 6개로 | RDS 비용을 줄이려고 제 AWS 계정의 EC2 한 대에 모았습니다. DB는 매일 S3에 백업해 30일간 보관합니다. Qdrant는 MySQL 원본에서 언제든 다시 만들 수 있는 색인입니다 |
+| 무거운 처리를 워커 앱으로 분리 | API 응답이 늦어지지 않도록 자막 추출과 LLM 호출을 BullMQ 큐에 넣습니다. 결과는 화면이 잡 상태를 폴링해 받고, DB가 없는 워커는 자막 저장과 실패 환불을 `internal webhook`으로 백엔드에 맡깁니다 |
+| 토큰을 HttpOnly 쿠키(웹)와 Bearer(확장·모바일)로 이원화 | 웹 토큰은 스크립트가 읽을 수 없는 HttpOnly 쿠키에 담습니다. 브라우저 확장과 모바일은 Bearer 헤더를 씁니다 |
+| GitHub Actions에서 OIDC로 AWS 인증 | 장기 액세스 키 없이 ECR 이미지를 빌드해 백엔드·워커를 자동 배포합니다 |
+| 앱 로그인은 웹 로그인을 거쳐 PKCE로 넘김 | 앱에 로그인 화면을 따로 만들지 않고 크롬 커스텀 탭으로 웹 로그인을 연 뒤, 1회용 인증 코드(120초)로 토큰을 넘깁니다. 앱은 비밀번호도 소셜 로그인 설정 값도 갖지 않습니다 |
+
+</div>
+
+
+### 2-2. Jake English - 영어 말하기 연습 앱
 
 2026.11 | 개인 프로젝트 (풀스택) | 🔗 https://youtu.be/SrAWg5lS0lQ (소개 영상) · https://github.com/BuffSo/jake-english (공개 저장소)
 
@@ -109,95 +212,6 @@
 | 기능마다 모델을 견줘 고름 | 통역·평가·상황 추천에 같은 입력을 번갈아 넣어 Haiku와 Sonnet의 품질·응답 시간·비용을 비교했습니다. Sonnet이 확실히 나았던 상황 추천만 바꿨습니다 |
 | 라이언의 말은 첫 문장부터 목소리로 | 평가와 대화에서 Claude 답변을 받는 대로 첫 문장부터 라이언 목소리로 들려줍니다 |
 | 목록 상황은 대본을 미리 써 둠 | 상황을 고를 때마다 대본을 생성하느라 시작이 늦었습니다. 목록에서 고르면 Claude 호출 없이 바로 시작합니다 |
-
-</div>
-
-
-### 2-2. Recueve - 콘텐츠 큐레이션 플랫폼
-
-2026.09 ~ 2026.10 | 개인 프로젝트 (풀스택) | 🔗 https://recueve.com
-
-`NestJS` `Next.js 16` `TypeScript` `Prisma` `MySQL` `Redis` `BullMQ` `Docker` `AWS`
-
-> 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼. 기획·디자인·개발·인프라·운영을 혼자 맡아 공개한 서비스입니다.
-
-- 모노레포 - NestJS + Next.js Turborepo 모노레포로 백엔드/프론트/워커 앱을 나누고, 공유 패키지(zod 스키마·타입)로 프론트·백 검증을 일원화했습니다
-- 인증·권한 - JWT(RS256) 액세스·리프레시 토큰 · Role/Tier 기반 RBAC · Google/Kakao OAuth · bcrypt · Redis 단기 토큰으로 이메일 인증·비밀번호 재설정(TTL 자동 만료). 토큰은 **웹은 HttpOnly 쿠키, 브라우저 확장·모바일은 Bearer 헤더**로 나눠 받습니다
-- 백엔드 설계 - 컨트롤러/서비스/리포지토리 계층 분리 · Swagger 자동 문서화 · throttler 기반 Rate Limiting · Winston 구조화 로깅
-- 도메인 설계 - **재귀 CTE 기반 계층 카테고리** · 캐노니컬 자동매핑 · 사이드바 캐시 동기화로 트리 일관성 유지
-- 프론트엔드 - Next.js 16(App Router) + React Query + Tailwind/shadcn, 다국어(i18n) 구조(한·영 적용, 13개 언어 확장 가능), Vercel 배포
-
-<div class="fig">
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 410" role="img" aria-label="Recueve 구성도: Vercel 프론트, EC2 한 대의 Nginx·백엔드·워커·Redis·MySQL 컨테이너, Claude API, GitHub Actions와 ECR 배포, S3 백업" style="width:100%;max-width:570px;height:auto;display:block;margin:0.75rem auto;">
-<defs><marker id="rc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
-<rect x="0.5" y="0.5" width="699" height="409" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
-<g stroke-width="1.2">
-<rect x="196" y="20" width="320" height="280" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
-<rect x="16" y="40" width="140" height="44" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
-<rect x="16" y="120" width="140" height="60" rx="8" fill="#f9fafb" stroke="#111827"/>
-<rect x="212" y="52" width="288" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
-<rect x="212" y="112" width="126" height="66" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
-<rect x="374" y="112" width="126" height="66" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
-<rect x="212" y="236" width="126" height="48" rx="8" fill="#ecfdf5" stroke="#059669"/>
-<rect x="374" y="236" width="126" height="48" rx="8" fill="#fef2f2" stroke="#dc2626"/>
-<rect x="540" y="100" width="144" height="84" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
-<rect x="540" y="206" width="144" height="48" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
-<rect x="16" y="326" width="160" height="62" rx="8" fill="#f9fafb" stroke="#6b7280"/>
-<rect x="236" y="330" width="150" height="54" rx="8" fill="#fff7ed" stroke="#ea580c"/>
-<rect x="540" y="326" width="144" height="62" rx="8" fill="#fff7ed" stroke="#ea580c"/>
-</g>
-<g stroke="#6b7280" stroke-width="1.3" fill="none" marker-end="url(#rc-a)">
-<line x1="86" y1="84" x2="86" y2="118"/>
-<path d="M156,150 L180,150 L180,70 L210,70"/>
-<line x1="275" y1="88" x2="275" y2="110"/>
-<line x1="260" y1="178" x2="260" y2="234"/>
-<path d="M310,178 L310,206 L410,206 L410,234"/>
-<line x1="480" y1="236" x2="480" y2="180"/>
-<line x1="374" y1="150" x2="340" y2="150" stroke-dasharray="4 3"/>
-<line x1="500" y1="128" x2="538" y2="128"/>
-<path d="M500,166 L520,166 L520,230 L538,230"/>
-<line x1="176" y1="357" x2="234" y2="357"/>
-<line x1="311" y1="330" x2="311" y2="302"/>
-<path d="M516,280 L612,280 L612,324"/>
-</g>
-<text x="212" y="40" font-size="12" font-weight="600" fill="#b45309">AWS EC2 1대 · Docker 컨테이너 5개</text>
-<g text-anchor="middle" font-size="12.5" font-weight="600" fill="#111827">
-<text x="86" y="58">사용자</text><text x="86" y="140">Vercel</text><text x="356" y="75">Nginx · api.recueve.com · TLS</text>
-<text x="275" y="132">백엔드 · NestJS</text><text x="437" y="132">워커 · NestJS</text><text x="275" y="256">MySQL</text><text x="437" y="256">Redis</text>
-<text x="612" y="120">Claude API</text><text x="612" y="226">YouTube · 웹 페이지</text>
-<text x="96" y="346">GitHub Actions</text><text x="311" y="351">Amazon ECR</text><text x="612" y="346">Amazon S3</text>
-</g>
-<g text-anchor="middle" font-size="11" fill="#4b5563">
-<text x="86" y="75">웹 브라우저</text><text x="86" y="156">Next.js 16 프론트</text><text x="86" y="171">recueve.com</text>
-<text x="275" y="149">인증 · RBAC</text><text x="275" y="165">크레딧 · Prisma</text><text x="437" y="149">yt-dlp 자막 추출</text><text x="437" y="165">Anthropic SDK</text>
-<text x="275" y="273">서비스 데이터</text><text x="437" y="273">BullMQ 큐 · 토큰</text>
-<text x="612" y="138">요약 모델 (Haiku)</text><text x="612" y="154">제안 생성 모델</text><text x="612" y="170">관리자 설정에서 교체</text><text x="612" y="243">자막 · 설명 · 본문</text>
-<text x="96" y="363">OIDC로 AWS 인증</text><text x="96" y="379">테스트 · 이미지 빌드</text><text x="311" y="368">백엔드 · 워커 이미지</text>
-<text x="612" y="363">MySQL 매일 백업</text><text x="612" y="379">30일 보관</text>
-</g>
-<g font-size="10.5" fill="#6b7280">
-<text x="356" y="200" text-anchor="middle">작업 적재</text><text x="474" y="214" text-anchor="end">작업 처리</text>
-<text x="356" y="142" text-anchor="middle">환불</text><text x="356" y="168" text-anchor="middle">요청</text>
-<text x="205" y="350" text-anchor="middle">push</text><text x="318" y="320">SSH로 받아 재시작</text><text x="564" y="273" text-anchor="middle">매일 백업</text>
-</g>
-</svg>
-
-<sub>Recueve 구성도. EC2 한 대의 컨테이너 5개, Vercel 프론트, ECR 자동 배포, S3 백업으로 운영합니다.</sub>
-
-</div>
-
-#### 기술적 결정
-
-<div class="split">
-
-| 결정 | 이유 |
-|---|---|
-| EC2 한 대에 Nginx·백엔드·워커·Redis·MySQL을 Docker 컨테이너 5개로 | RDS 비용을 줄이려고 제 AWS 계정의 EC2 한 대에 모았습니다. DB는 매일 S3에 백업해 30일간 보관합니다 |
-| 무거운 처리를 워커 앱으로 분리 | API 응답이 늦어지지 않도록 자막 추출과 LLM 호출을 BullMQ 큐에 넣습니다. 결과와 환불은 `internal webhook`으로 받습니다 |
-| 토큰을 HttpOnly 쿠키(웹)와 Bearer(확장·모바일)로 이원화 | 웹 토큰은 스크립트가 읽을 수 없는 HttpOnly 쿠키에 담습니다. 브라우저 확장과 모바일은 Bearer 헤더를 씁니다 |
-| GitHub Actions에서 OIDC로 AWS 인증 | 장기 액세스 키 없이 ECR 이미지를 빌드해 백엔드·워커를 자동 배포합니다 |
-| 표시 이름 예약 - username/displayName 분리와 상태 머신 | 브랜드명과 일반명사를 예약해 두고 사용자 신청은 관리자가 심사하도록 합니다 |
 
 </div>
 
@@ -437,6 +451,8 @@ ProWith를 업체마다 맞춰 구축하다 보니, 코드보다 업체마다 �
 
 #### 무엇을 자동화했나
 
+<div class="split">
+
 | 스킬 | 하는 일 |
 |---|---|
 | <span style="white-space:nowrap">**신규 업체 셋업**</span><br><span style="white-space:nowrap">`new-tenant`</span> | 명령 한 번으로 디렉토리 복제 → 로컬 DB·Prisma → GitHub 레포 → AWS(ECR·RDS·SSL·Secrets) 배포 → Vercel 프론트 + 도메인 연결까지. 마지막까지 직접 하던 DNS 설정도 AI 브라우저로 로그인부터 등록까지 처리합니다 |
@@ -445,6 +461,8 @@ ProWith를 업체마다 맞춰 구축하다 보니, 코드보다 업체마다 �
 | <span style="white-space:nowrap">**마감 검증**</span><br><span style="white-space:nowrap">`verify-cutoffs`</span> | 보상플랜 문서와 현재 설정에서 기대값을 뽑아 제 확인을 받은 뒤, DB 재시드 → 테스트 매출 → 일/주/15일/월 순차 마감 → 집계 검증. 마감 취소 정합성·탈퇴자 실적 제외까지 (아래 ①) |
 | <span style="white-space:nowrap">**재마감 대조**</span><br><span style="white-space:nowrap">`compare-recut`</span> | 운영 덤프를 2벌(동결 기준본 + 작업본) 복원해 재마감 결과를 운영 원본과 전수 비교 (아래 ②) |
 | <span style="white-space:nowrap">**업체 로고 생성**</span><br><span style="white-space:nowrap">`build-tenant-logo`</span> | 로고 소스 이미지를 벡터화(potrace) 해 가로형 SVG·투명 PNG·favicon 자산으로 만듭니다 |
+
+</div>
 
 > **셋은 체인으로 물려 있습니다** - `compose-plan`(문서화) → `build-seed-plan`(설정 반영) → `verify-cutoffs`(검증). 앞 단계의 산출물 형식을 뒷 단계가 그대로 읽도록 규격을 맞춰 둬서, 새 업체 보상플랜이 들어오면 이 순서로 흘려보내면 됩니다.
 
@@ -462,7 +480,7 @@ ProWith를 업체마다 맞춰 구축하다 보니, 코드보다 업체마다 �
 
 ### 3-2. Jake English - 첫 커밋부터 AI 에이전트와 만든 앱
 
-기능마다 Claude Code로 스펙과 계획을 쓰고, 코드와 테스트를 만들고, PR을 리뷰했습니다. 무엇을 만들지, 여러 안 가운데 무엇을 고를지, 머지할지는 제가 정했습니다. **닷새 남짓(2026-11-04 ~ 11-09) 동안 PR 78개를 머지**했고, 그 가운데 58개는 리뷰 에이전트가 먼저 검토했습니다.
+기능마다 Claude Code로 스펙과 계획을 쓰고, 코드와 테스트를 만들고, PR을 리뷰했습니다. 무엇을 만들지, 여러 안 가운데 무엇을 고를지, 머지할지는 제가 정했습니다. **약 5일(2026-11-04 ~ 11-09) 동안 PR 78개를 머지**했고, 그 가운데 58개는 리뷰 에이전트가 먼저 검토했습니다.
 
 <div class="split">
 
@@ -487,12 +505,17 @@ Recueve의 저장 단위를 '레코'라고 부릅니다. 사용자가 URL 하나
 | 문제 | 처리 |
 |---|---|
 | **호출이 곧 과금** | 크레딧 1개 차감을 `Prisma` 트랜잭션 + `SELECT FOR UPDATE` 행 잠금으로 처리하고, 생성은 BullMQ 큐로 워커에 넘깁니다 |
-| **긴 자막의 비용** | `chars/4`로 토큰을 추정해 8,000이 넘으면 Haiku로 먼저 요약하고 Sonnet에 넘깁니다. 싼 모델로 줄이고 비싼 모델은 판단에만 씁니다 |
+| **긴 자막의 비용** | 처음에는 `chars/4`로 토큰을 추정해 8,000이 넘으면 요약했습니다. `count_tokens`로 재 보니 한국어 자막은 글자당 약 1.05토큰으로 추정의 4배가 넘었고, 요약이 이름·사례·숫자를 지우기도 했습니다. 그래서 기준을 글자 수 6만 자로 바꾸고, 요약과 생성 모두 Haiku를 씁니다 |
 | **입력마다 다른 상황** | 소스를 5종으로 나눠 폴백합니다 - `자막` → `페이지 본문` → `설명문만` → `캐시된 설명` → `자막 없음`(이 경우 LLM을 아예 호출하지 않습니다) |
 | **같은 URL 중복 호출** | `(uriHash, locale)` 캐시에 사용 모델과 프롬프트 버전까지 저장합니다. 캐시가 있으면 자막 추출·설명 생성을 건너뛰고 카테고리만 다시 만듭니다 |
 | **실패했는데 돈만 나감** | LLM 호출이 실패하면 워커가 백엔드 `internal webhook`으로 자동 환불합니다. 재전송·재시도로 중복 환불되지 않게 멱등 처리했고, LLM을 부르지 않은 `자막 없음`은 환불 대상에서 뺍니다 |
 | **재시도가 오히려 위험** | YouTube 차단 위험 때문에 재시도를 1회로 고정했습니다 |
 | **분류할 카테고리가 없음** | 사용자 카테고리 트리(Materialized Path)를 우선 쓰고, 적합한 게 없으면 시스템 canonical 트리로 폴백 분류합니다 |
+
+
+> 정산 엔진에서 하던 것(트랜잭션·원장·멱등성·실패 복원)을 LLM 호출에 그대로 적용했습니다. AI 기능을 붙일 때도 **돈과 상태가 어긋나지 않게** 만드는 것이 먼저라고 봤습니다.
+
+결과는 서비스에서 볼 수 있습니다 - [모두의 레코스](https://recueve.com/recos)의 각 레코에 붙은 카테고리 태그와 설명 본문이 이 파이프라인의 산출물입니다.
 
 <div class="fig">
 
@@ -535,9 +558,29 @@ Recueve의 저장 단위를 '레코'라고 부릅니다. 사용자가 URL 하나
 
 </div>
 
-> 정산 엔진에서 하던 것(트랜잭션·원장·멱등성·실패 복원)을 LLM 호출에 그대로 적용했습니다. AI 기능을 붙일 때도 **돈과 상태가 어긋나지 않게** 만드는 것이 먼저라고 봤습니다.
+### 질문하기 (RAG) - 평가로 고친 검색
 
-결과는 서비스에서 볼 수 있습니다 - [모두의 레코스](https://recueve.com/recos)의 각 레코에 붙은 카테고리 태그와 설명 본문이 이 파이프라인의 산출물입니다.
+로그인하면 레코에 문장으로 물을 수 있습니다. 레코 글과 유튜브 자막을 청크로 나눠 Voyage로 임베딩해 Qdrant에 색인하고, 질문이 오면 벡터 검색으로 근거를 찾아 Claude Haiku가 근거 번호 `[n]`을 붙여 스트리밍(SSE)으로 답합니다. 앞 대화를 이어 물을 수 있습니다.
+
+| 검색 지표 (질문 30개) | 바꾸기 전 | 바꾼 뒤 |
+|---|---|---|
+| 1위에 정답 (recall@1) | 0.467 | 0.933 |
+| MRR (정답 순위의 역수 평균) | 0.650 | 0.961 |
+| 답변에 쓰는 상위 6개 근거에 정답 포함 | 28/30 | 30/30 |
+
+<sub>운영 데이터를 복사해 로컬에서 운영과 같은 검색 코드로 잰 값입니다. 질문이 30개라 한 문항 차이가 3.3%p이고, 유사도 점수 하한도 같은 질문으로 골랐습니다.</sub>
+
+<div class="split">
+
+| 문제 | 처리 |
+|---|---|
+| **색인이 원본과 어긋남** | 레코가 바뀌면 커밋 뒤에 BullMQ 큐로 색인 작업을 넣고, 워커가 그 레코의 청크를 원본에 맞춥니다. 점검 명령으로 어긋난 레코를 찾아 MySQL 원본에서 다시 색인합니다 |
+| **검색이 맞는지 감으로 판단** | 질문 30개와 정답 레코로 평가 명령을 만들고, 운영과 같은 검색 코드로 쟀습니다. 키워드와 벡터를 섞던 검색이 오히려 1위를 덜 맞혀서, 벡터만 쓰고 큰 임베딩 모델(voyage-4-large)로 바꾸고, 유사도가 낮은 결과는 버리도록 했습니다 |
+| **답이 근거를 벗어남** | 답 평가 명령도 만들었습니다. Opus가 어느 모델의 답인지 모른 채 채점하고, 두 답의 순서를 바꿔 두 번 물어 먼저 나온 답을 편드는 경향을 거릅니다 |
+| **영어 질문에 한국어로 답함** | 답 언어를 모델에게 판단시키지 않고 코드가 정해 프롬프트 끝에 넣었습니다 |
+
+</div>
+
 
 ---
 

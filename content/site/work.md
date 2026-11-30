@@ -11,7 +11,7 @@ sites:
   intro: 회사 소개 사이트 두 곳과 숙소 안내서 하나를 의뢰받아 만들었습니다.
 chapters:
   - slug: recueve
-    detail: 2-2. Recueve
+    detail: 2-1. Recueve
     after:
       section: 4. AI 활용 - 제품
       id: recueve-ai
@@ -33,7 +33,7 @@ chapters:
       - find: 잡았습니다(5-1)
         to: 잡았습니다(아래 성능 개선)
   - slug: jake-english
-    detail: 2-1. Jake English
+    detail: 2-2. Jake English
     image: jake-english-video
     imageAlt: Jake English 소개 영상의 첫 장면
 ---
@@ -51,5 +51,5 @@ chapters:
   - Recueve: 4절 첫 문단은 앞에 나온 하네스를 가리키지만, 이 페이지에서는 Recueve가 먼저 나온다.
   - GENYS Lotto AI: 2-4의 "(5-1)"은 절 번호라 이 페이지에서는 바로 아래 절을 가리키는 말로 바꾼다.
 - 원본이 인쇄본 분량에 맞춰 뺀 상세(ProWith의 쇼핑몰·설정 엔진·백엔드 묶음, GENYS Lotto AI의 로그·계정 전환기 절)는 동기화 규칙으로 사이트에만 남긴다(scripts/sync.config.mjs).
-- detail의 절 번호는 원문 번호라 챕터 순서와 다르다. 원문은 Jake English가 2-1이고, 이 페이지는 Jake English를 맨 뒤에 둔다.
+- detail의 절 번호는 원문 번호라 챕터 순서와 다르다. 원문은 Jake English가 2-2이고, 이 페이지는 Jake English를 맨 뒤에 둔다.
 -->

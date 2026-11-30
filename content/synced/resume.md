@@ -89,7 +89,7 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 - MySQL(Prisma ORM)·Redis 데이터 계층 설계, RESTful API로 프론트엔드와 통신 구조 구현
 - AWS에 Docker 컨테이너 기반 배포 체계 구성, GitHub Actions CI/CD 파이프라인 구축
 - UX 개선안 수립 및 신규 랜딩페이지 기획·제작 (Next.js 16, Three.js 인터랙션)
-- 기존 서비스(recoeve.net)의 UX 진입장벽과 광고 의존적 수익구조 등 문제를 진단하고 신규 구축 방향 수립
+- 기존 서비스(recoeve.net)의 UX 진입장벽과 광고 의존 수익구조를 진단해 신규 구축 방향 수립
 - 광고 외 수익 모델 다각화 설계 - 구독, 큐레이터 수익화, RecoToken 등 단계별 수익화 로드맵
 
 ---
@@ -179,6 +179,38 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 ## 프로젝트
 
+### 레큐이브 (Recueve)
+
+**2026.09 ~ 2026.11** | 개인 프로젝트 (FS)
+
+`NestJS` `Next.js` `TypeScript` `Prisma` `MySQL` `Redis` `BullMQ` `Qdrant` `React Native` `Expo` `Docker` `AWS`
+
+> 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼
+
+🔗 https://recueve.com
+
+- **모노레포 구조 설계** - NestJS + Next.js + Expo Turborepo로 백엔드/워커/웹/모바일 앱 분리
+  - 공유 패키지(zod 스키마·타입) 구조로 프론트·백 검증 일원화
+- **인증·권한 시스템 구축** - JWT(RS256) 액세스·리프레시 토큰 인증 및 Role/Tier 기반 RBAC
+  - HttpOnly 쿠키(웹) + Bearer(확장·모바일) 이원화, Google/Kakao OAuth, bcrypt 해싱
+  - Redis 기반 단기 토큰으로 이메일 인증·비밀번호 재설정 처리 (TTL 자동 만료)
+- **NestJS 백엔드 설계** - 컨트롤러/서비스/리포지토리 계층 분리 및 Swagger 자동 문서화
+  - BullMQ + Redis 큐로 AI 자동 입력 분리 - yt-dlp 자막 추출 후 Haiku로 생성, 6만 자 넘는 자막만 요약
+  - 입력 소스 5종 폴백·(uri,locale) 캐시로 비용 절감, 실패 시 크레딧 자동 환불(중복 환불 방지)
+  - throttler 기반 Rate Limiting 및 Winston 구조화 로깅 적용
+- **RAG 질문하기 구현** - 레코·자막 청크를 Voyage로 임베딩해 Qdrant 벡터 검색, 근거 붙여 SSE 답변
+  - 레코가 바뀌면 BullMQ 큐로 색인 동기화, 원본 MySQL에서 언제든 다시 색인
+  - 검색·답변 평가 명령 직접 구축 (Opus 블라인드 채점)
+- **카테고리 분류체계 설계** - 재귀 CTE 기반 계층 구조 및 캐노니컬 자동매핑
+  - 사이드바 캐시 동기화로 트리 일관성 유지
+- **프론트엔드 및 배포** - Next.js 16(App Router) + React Query + Tailwind/shadcn, SEO 적용
+  - 다국어(i18n) 구조 설계 - 현재 한·영 적용, 13개 언어로 확장 가능 (에러 메시지 로케일 응답)
+  - AWS 직접 구축 - EC2 컨테이너(Nginx·백엔드·워커·Redis·MySQL·Qdrant), OIDC·ECR 배포, S3 백업
+- **안드로이드 앱 개발** - Expo(React Native)로 웹 기능 이식, 다른 앱에서 공유한 링크로 바로 등록
+  - APK 서명 배포와 앱 자동 업데이트 구현
+
+---
+
 ### 영어 말하기 연습 앱 (Jake English)
 
 **2026.11** | 개인 프로젝트 (FS)
@@ -189,8 +221,8 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 🔗 소개 페이지 https://jakeso.dev/ai/jake-english
 
-- **AI 에이전트로 개발** - Claude Code로 스펙·계획·테스트·구현·PR 리뷰, 닷새 남짓 PR 78개 머지
-  - 기능마다 git worktree 세션을 따로 띄워 동시 작업, 무엇을 만들지와 머지는 직접 판단
+- **병렬 개발 환경 구축** - 기능별 git worktree 세션을 동시에 돌려 약 5일간 PR 78개 머지
+  - 세션마다 Claude Code로 스펙·계획·구현·PR 리뷰, 무엇을 만들지와 머지는 직접 판단
   - 머지 전 단위·실제 모델·복제 음성 녹음·adb 폰 화면 시험까지 에이전트가 수행
   - 키·개인 경로·녹음·비공개 금지어가 든 커밋을 git 훅과 Claude Code 훅 두 겹으로 차단
 - **로컬 음성 처리** - 받아쓰기(whisper.cpp)와 목소리 3종(Qwen3-TTS 복제)을 맥에서 생성
@@ -198,36 +230,6 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
   - Claude API에는 글만 보내고 녹음은 맥 밖으로 내보내지 않음
 - **모델 선택과 응답 속도** - 통역·평가·추천을 Haiku/Sonnet에 같은 입력으로 견줘 일마다 선택
   - Claude 답을 받는 대로 첫 문장부터 목소리로 넘겨 기다림 단축
-
----
-
-### 레큐이브 (Recueve)
-
-**2026.09 ~ 2026.10** | 개인 프로젝트 (FS)
-
-`NestJS` `Next.js` `TypeScript` `Prisma` `MySQL` `Redis` `BullMQ` `Docker` `AWS`
-
-> 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼
-
-🔗 https://recueve.com
-
-- **모노레포 구조 설계** - NestJS + Next.js Turborepo로 백엔드/프론트/워커 앱 분리
-  - 공유 패키지(zod 스키마·타입) 구조로 프론트·백 검증 일원화
-- **인증·권한 시스템 구축** - JWT(RS256) 액세스·리프레시 토큰 인증 및 Role/Tier 기반 RBAC
-  - HttpOnly 쿠키(웹) + Bearer(확장·모바일) 이원화, Google/Kakao OAuth, bcrypt 해싱
-  - Redis 기반 단기 토큰으로 이메일 인증·비밀번호 재설정 처리 (TTL 자동 만료)
-- **NestJS 백엔드 설계** - 컨트롤러/서비스/리포지토리 계층 분리 및 Swagger 자동 문서화
-  - BullMQ + Redis 큐로 콘텐츠 정보 자동 생성 분리 - yt-dlp 자막 추출 후 Haiku 요약 → Sonnet 생성 2단계
-  - 입력 소스 5종 폴백·(uri,locale) 캐시로 비용 절감, 실패 시 크레딧 자동 환불(중복 실행 방지)
-  - throttler 기반 Rate Limiting 및 Winston 구조화 로깅 적용
-- **카테고리 분류체계 설계** - 재귀 CTE 기반 계층 구조 및 캐노니컬 자동매핑
-  - 사이드바 캐시 동기화로 트리 일관성 유지
-- **예약 표시이름 시스템 구현** - username/displayName 도메인 분리 및 상태 머신
-  - 브랜드명·일반명사 예약, 사용자 신청 → 관리자 심사로 배정
-- **프론트엔드 및 배포** - Next.js 16(App Router) + React Query + Tailwind/shadcn, SEO·검색엔진 등록
-  - 다국어(i18n) 구조 설계 - 현재 한·영 적용, 13개 언어로 확장 가능 (에러 메시지 로케일 응답)
-  - 본인 AWS 직접 구축 - EC2 컨테이너(Nginx·백엔드·워커·Redis·MySQL), OIDC·ECR 자동 배포, S3 백업
-- **AI 개발 환경 직접 구축** - PR 리뷰 스킬·오픈소스 기반 이미지 MCP 제작, 영상 제작까지 에이전트 활용
 
 ---
 
@@ -284,9 +286,9 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
   - 클라이언트 캐싱·필터링 전환으로 탭 전환 시 API 호출 105회→1회, 네트워크 350KB→50KB
 - **인증 및 보안** - NextAuth.js OAuth(Google/Kakao)·이메일 OTP 인증 및 RBAC 등급별 접근 제어
   - Redis 인증 코드(10분 TTL)·Resend API 우회, AES-256 개인정보 암호화
-- **로그 저장소 분리** - 제약조건으로 버려졌으나 실제 당첨된 조합을 MongoDB Atlas(Mongoose)에 적재
+- **로그 저장소 분리** - 제약조건으로 버려졌지만 당첨된 조합을 MongoDB Atlas(Mongoose)에 적재
   - 사용자별·회차별 집계 파이프라인 구현, LOG_TARGET 환경변수로 파일/MongoDB 듀얼 로깅 전략 선택
-- **SEO 개선** - 버튼 이동을 링크로 바꿔 내부 링크 0→12개, 중복 URL 17→10개, JS를 막던 robots 규칙 제거
+- **SEO 개선** - 버튼을 링크로 바꿔 내부 링크 0→12개, 중복 URL 17→10개, JS 차단 robots 규칙 제거
 - **인프라** - Vercel + Supabase(PostgreSQL), Upstash Redis, MongoDB Atlas, Vercel 자동 배포
 
 ---
