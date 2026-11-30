@@ -308,6 +308,26 @@ test.describe("첫 화면", () => {
     }
   });
 
+  test("360 폭에서 층 줄 여섯이 모두 한 줄이다", async ({ page }, testInfo) => {
+    // 층 줄은 360 폭에서도 한 줄이어야 한다(docs/04-motion.md 기술 층). 한도는 글자 수가 아니라 층 이름 폭을 더한 값이라,
+    // AI 층 줄과 글자 수가 같은 화면 층 줄이 이름 「화면」이 넓어 360에서만 넘친 적이 있다. 모바일 프로젝트의 375 폭으로는 잡히지 않는다.
+    test.skip(testInfo.project.name !== "mobile", "휴대폰 폭 확인");
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await page.getByRole("list", { name: "기술 층" }).evaluate((ul) =>
+      [...ul.querySelectorAll("button")].map((button) => {
+        // 버튼 안의 두 번째 글자 덩이가 층 줄이다. 글자 상자의 줄 위치(top) 수가 줄 수다.
+        const techs = button.querySelectorAll("span")[1];
+        const range = document.createRange();
+        range.selectNodeContents(techs);
+        return { text: techs.textContent ?? "", rows: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size };
+      }),
+    );
+    expect(rows).toHaveLength(home.layers.length);
+    for (const row of rows) expect(row.rows, row.text).toBe(1);
+  });
+
   test("서비스 세 개가 번호, 이름, 라이브 링크로 있다", async ({ page }) => {
     await page.goto("/");
     const items = page.getByRole("list", { name: "운영 중인 서비스" }).getByRole("listitem");
