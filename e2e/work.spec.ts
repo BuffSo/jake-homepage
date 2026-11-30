@@ -174,8 +174,10 @@ test("사이트에만 남긴 상세가 보이고, 첫 칸이 문장인 표는 �
   const lotto = page.locator("#lotto-ai");
   await expect(lotto.getByRole("heading", { level: 3, name: "로그는 NoSQL인 MongoDB에 분리해서 저장했습니다" })).toBeVisible();
   await expect(lotto.getByRole("heading", { level: 3, name: "개발 모드에서 등급별 계정을 선택해 바로 테스트하게 했습니다" })).toBeVisible();
+  // 결정 표 셋(Jake English 표는 첫 칸이 짧아도 머리글로 고른다). 스킬 표, 문제와 처리 표는 이름표라 붙지 않는다
   const tables = page.locator("main .md-table.md-long-first");
-  await expect(tables).toHaveCount(2);
+  await expect(tables).toHaveCount(3);
+  await expect(page.locator("#jake-english .md-table.md-long-first td").first()).toHaveCSS("white-space", "normal");
   await expect(tables.first().locator("td").first()).toHaveCSS("white-space", "normal");
 });
 
@@ -184,6 +186,9 @@ test("보시는 방법은 한눈에 보기 표의 안내를 그대로 그린다"
   // 원문 칸의 <code>와 링크가 그대로 보인다
   await expect(page.locator("#prowith .md-note code").filter({ hasText: "DEMO Login" })).toHaveCount(1);
   await expect(page.locator("#jake-english .md-note").getByRole("link", { name: "https://youtu.be/SrAWg5lS0lQ" })).toHaveAttribute("target", "_blank");
+  // 링크 글자가 주소여도 자동 링크가 겹쳐 걸리지 않는다. 링크마다 ↗ 하나
+  await expect(page.locator("#jake-english .md-note a")).toHaveCount(2);
+  await expect(page.locator("#jake-english .md-note [aria-hidden=true]")).toHaveCount(2);
 });
 
 test("의뢰받아 만든 작업 카드는 사이트 링크가 있거나 없는 이유를 쓰고, 소스 링크는 없다", async ({ page }) => {
