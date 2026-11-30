@@ -80,8 +80,8 @@ layers:
     items:
       - name: Claude Code
         usedBy: [recueve, prowith, lotto-ai]
-      - name: MCP
-        usedBy: [recueve, prowith]
+      - name: Codex
+        usedBy: [recueve]
       - name: Claude API
         usedBy: [recueve]
       - name: Gemini

@@ -12,7 +12,7 @@ const name = (re) => new RegExp(`(^|/)${re}$`);
 const line = (re) => new RegExp(`^(?!\\s*(#|//)).*${re}`, "m");
 
 const config = {
-  // Recueve는 저장소의 상위 작업 폴더를 받는다. 개발에 쓴 MCP 설정과 이미지 생성 결과가 그곳에 있다.
+  // Recueve는 저장소의 상위 작업 폴더를 받는다. 개발에 쓴 이미지 생성 결과가 그곳에 있다.
   services: { recueve: "RECUEVE_DIR", prowith: "PROWITH_DIR", "lotto-ai": "LOTTO_DIR" },
   // 빌드 결과, 의존성, 백업과 개인 메모 폴더는 걷지 않는다.
   skipDirs: ["node_modules", ".git", ".next", "dist", "build", ".turbo", "coverage", ".venv", "venv", "__pycache__", "context", "db-backups", "db-archive"],
@@ -67,11 +67,8 @@ const config = {
     "GitHub Actions": [{ file: name("\\.github/workflows/[^/]+\\.ya?ml") }],
     // AI: Claude Code가 읽는 저장소 지침 파일
     "Claude Code": [{ file: name("CLAUDE\\.md") }],
-    // Claude Code에 MCP 서버를 연결한 설정. 서버가 하나 이상 적혀 있어야 한다
-    MCP: [
-      { file: name("\\.mcp\\.json"), text: /"mcpServers"\s*:\s*\{\s*"/ },
-      { file: name("\\.claude/settings(\\.local)?\\.json"), text: /"enabledMcpjsonServers"\s*:\s*\[\s*"|"mcpServers"\s*:\s*\{\s*"/ },
-    ],
+    // 저장소 가이드 문서에 남은 Codex CLI 실행 기록. 낱말 Codex만으로는 보지 않는다(설치한 스킬 설명에도 나온다)
+    Codex: [{ file: name("docs/guide/[^/]+\\.md"), text: line("\\bcodex exec\\b") }],
     // 제품 코드가 부르는 Anthropic SDK
     "Claude API": [{ dep: "@anthropic-ai/sdk" }],
     // 오픈소스 서버를 바탕으로 만든 이미지 생성 MCP 서버가 Gemini API로 만든 그림을 이 이름으로 저장한다.

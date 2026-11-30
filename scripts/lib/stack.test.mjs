@@ -44,7 +44,6 @@ test("표지 설정으로 서비스가 쓰는 기술을 찾는다", () => {
     "scripts/deploy.sh": "aws lambda update-function-code\naws events put-rule # EventBridge 규칙",
     ".vercel/project.json": "{}",
     "CLAUDE.md": "",
-    ".mcp.json.backup": "{}",
     "Dockerfile.dev": "",
   });
   const found = detectTechs(readService(root, config.skipDirs), config.techs);
@@ -58,12 +57,12 @@ test("파일 안의 낱말 표지는 그 이름의 파일만 본다", () => {
   const root = fixture({
     "README.md": "프런트엔드는 Vercel에 배포합니다",
     ".github/workflows/deploy.yml": "uses: aws-actions/configure-aws-credentials@v4",
-    ".claude/settings.local.json": '{ "enabledMcpjsonServers": ["serena"] }',
-    "docs/notes.txt": 'provider = "mysql"',
+    "docs/guide/EVAL_answers_20261127.md": "- 채점: `codex exec -s read-only`",
+    "docs/notes.txt": 'provider = "mysql"\ncodex exec',
     "imagen/nano-banana_1.png": "",
   });
   const found = detectTechs(readService(root, config.skipDirs), config.techs);
-  assert.deepEqual([...found].sort(), ["AWS", "GitHub Actions", "Gemini", "MCP", "Vercel"].sort());
+  assert.deepEqual([...found].sort(), ["AWS", "Codex", "GitHub Actions", "Gemini", "Vercel"].sort());
 });
 
 const LAYERS = [
@@ -98,14 +97,18 @@ test("주석 줄과 빈 설정은 표지로 보지 않는다", () => {
     "prisma/schema.prisma": '// provider = "mysql"\ndatasource db {\n  provider = "postgresql"\n}',
     "scripts/deploy.sh": "# EventBridge 규칙은 콘솔에서 만든다\n# aws lambda update-function-code",
     ".github/workflows/ci.yml": "# uses: aws-actions/configure-aws-credentials@v4",
-    ".mcp.json": "{}",
-    ".claude/settings.local.json": '{ "enabledMcpjsonServers": [] }',
   });
   const found = detectTechs(readService(root, config.skipDirs), config.techs);
   assert.deepEqual([...found].sort(), ["GitHub Actions", "PostgreSQL"]);
 });
 
-test("MCP는 서버가 적힌 .mcp.json으로도 확인한다", () => {
-  const root = fixture({ ".mcp.json": '{ "mcpServers": { "context7": {} } }' });
-  assert.ok(detectTechs(readService(root, config.skipDirs), config.techs).has("MCP"));
+test("Codex는 가이드 문서의 실행 기록으로 보고, 낱말만으로는 보지 않는다", () => {
+  const files = {
+    ".claude/skills/some-skill/README.md": "- Codex",
+    "docs/guide/UI_bug_20261126.md": "Codex가 화면 버그를 찾았다",
+    "docs/todo/20261126_01_todo_eval.md": "codex exec로 채점한다",
+  };
+  assert.ok(!detectTechs(readService(fixture(files), config.skipDirs), config.techs).has("Codex"));
+  const root = fixture({ ...files, "docs/guide/EVAL_answers_20261127.md": "Codex CLI `codex exec -s read-only`로 채점했다" });
+  assert.ok(detectTechs(readService(root, config.skipDirs), config.techs).has("Codex"));
 });
