@@ -50,11 +50,11 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 ### Backend
 
-`TypeScript` `Node.js` `NestJS` `Express` `JWT` `Passport` `i18n`
+`TypeScript` `Node.js` `NestJS` `Express` `JWT` `Passport` `i18n` `Python`
 
 ### Frontend
 
-`React` `Next.js` `JavaScript` `HTML5` `CSS` `Tailwind`
+`React` `Next.js` `React Query` `JavaScript` `Tailwind`
 
 ### Database
 
@@ -62,7 +62,7 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 ### Infra · AI
 
-`AWS` `Docker` `Git` `GitHub` `Winston` `Claude Code` `MCP`
+`AWS` `Docker` `Git` `GitHub` `Winston` `Claude Code` `Claude API`
 
 ---
 
@@ -81,21 +81,16 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 **풀스택 엔지니어** | 2026.03 ~ 2026.05
 
-> 취향이 맞는 이웃을 이어 주는 SNS recoeve의 신규 구축을 사업 기획·설계부터 개발까지 주도
+> 취향이 맞는 이웃을 이어 주는 SNS recoeve의 신규 서비스를 설계부터 풀스택 개발·배포까지 수행
 
-**서비스 개발**
 - 레거시 Java(Vert.x) 서비스를 대체할 신규 서비스를 NestJS + Next.js 모노레포로 풀스택 개발
 - JWT·RBAC 기반 인증·권한 시스템, 카테고리 분류 체계, 유보어(브랜드명 예약) 기능 설계·구현
 - BullMQ 워커를 별도 앱으로 분리해 이메일 인증 발송 등 비동기 작업 처리
 - MySQL(Prisma ORM)·Redis 데이터 계층 설계, RESTful API로 프론트엔드와 통신 구조 구현
 - AWS에 Docker 컨테이너 기반 배포 체계 구성, GitHub Actions CI/CD 파이프라인 구축
 - UX 개선안 수립 및 신규 랜딩페이지 기획·제작 (Next.js 16, Three.js 인터랙션)
-
-**사업 기획**
-- 기존 서비스(recoeve.net)의 UX 진입장벽과 광고 의존적 수익구조 등 문제를 진단하고 신규 구축 방향 수립
-- 비즈니스 기획안 작성 - 3S(Slow·Sexy·Sincere) 브랜드 철학 정립, 타겟·포지셔닝 및 기술 전환 로드맵 설계
+- 기존 서비스(recoeve.net)의 UX 진입장벽과 광고 의존 수익구조를 진단해 신규 구축 방향 수립
 - 광고 외 수익 모델 다각화 설계 - 구독, 큐레이터 수익화, RecoToken 등 단계별 수익화 로드맵
-- 법인 사업화 전략 및 IR 투자안내서, 사업 포트폴리오·지식재산 전략 문서 작성
 
 ---
 
@@ -134,18 +129,13 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 **풀스택 엔지니어** | 2021.03 ~ 2022.12
 
-> PHP·그누보드 기반 MLM 커머스 솔루션을 개발·상용화하면서, 계약·정산·쇼핑몰 운영 등 경영 실무를 직접 담당
+> PHP·그누보드 기반 MLM 커머스 솔루션을 개발·상용화하고, 쇼핑몰 운영까지 직접 담당
 
-**서비스 개발**
 - 그누보드 기반 맞춤형 MLM 시스템 구축 - 사용자 계층 구조, 정산·수당 계산, 회원 관리
 - 일/주/15일/월 마감·마감 취소·재마감을 지원하는 로그 기반 마감 관리 시스템(변경 이력 추적)
 - 관리자 시스템 - 매출 분석·수익 정산·회원 관리, OrgChart 조직도·chart.js 대시보드 시각화
 - 공공 API(공휴일 등)를 연동해 정산·업무 프로세스 자동화
 - 쇼핑몰 웹사이트 개발, 제주 주민자치 미니 박람회 온라인 전시회 시스템 구축
-
-**경영지원·운영**
-- 견적서·계약서 작성과 계약 체결(직인 날인·관리)
-- 세금계산서 발행과 매출 정산
 - 네이버 스마트스토어 운영 - 상품 등록, 상세페이지 제작, 주문 처리, 고객 응대(CS)
 - 네이버 쇼핑 검색 결과 목록에서 검색어별 내 상품 노출 순위를 찾아 주는 순위 확인 크롤러 개발
 
@@ -189,6 +179,38 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 ## 프로젝트
 
+### 레큐이브 (Recueve)
+
+**2026.09 ~ 2026.11** | 개인 프로젝트 (FS)
+
+`NestJS` `Next.js` `TypeScript` `Prisma` `MySQL` `Redis` `BullMQ` `Qdrant` `React Native` `Expo` `Docker` `AWS`
+
+> 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼
+
+🔗 https://recueve.com
+
+- **모노레포 구조 설계** - NestJS + Next.js + Expo Turborepo로 백엔드/워커/웹/모바일 앱 분리
+  - 공유 패키지(zod 스키마·타입) 구조로 프론트·백 검증 일원화
+- **인증·권한 시스템 구축** - JWT(RS256) 액세스·리프레시 토큰 인증 및 Role/Tier 기반 RBAC
+  - HttpOnly 쿠키(웹) + Bearer(확장·모바일) 이원화, Google/Kakao OAuth, bcrypt 해싱
+  - Redis 기반 단기 토큰으로 이메일 인증·비밀번호 재설정 처리 (TTL 자동 만료)
+- **NestJS 백엔드 설계** - 컨트롤러/서비스/리포지토리 계층 분리 및 Swagger 자동 문서화
+  - BullMQ + Redis 큐로 AI 자동 입력 분리 - yt-dlp 자막 추출 후 Haiku로 생성, 6만 자 넘는 자막만 요약
+  - 입력 소스 5종 폴백·(uri,locale) 캐시로 비용 절감, 실패 시 크레딧 자동 환불(중복 환불 방지)
+  - throttler 기반 Rate Limiting 및 Winston 구조화 로깅 적용
+- **RAG 질문하기 구현** - 레코·자막 청크를 Voyage로 임베딩해 Qdrant 벡터 검색, 근거 붙여 SSE 답변
+  - 레코가 바뀌면 BullMQ 큐로 색인 동기화, 원본 MySQL에서 언제든 다시 색인
+  - 검색·답변 평가 명령 직접 구축 (Opus 블라인드 채점)
+- **카테고리 분류체계 설계** - 재귀 CTE 기반 계층 구조 및 캐노니컬 자동매핑
+  - 사이드바 캐시 동기화로 트리 일관성 유지
+- **프론트엔드 및 배포** - Next.js 16(App Router) + React Query + Tailwind/shadcn, SEO 적용
+  - 다국어(i18n) 구조 설계 - 현재 한·영 적용, 13개 언어로 확장 가능 (에러 메시지 로케일 응답)
+  - AWS 직접 구축 - EC2 컨테이너(Nginx·백엔드·워커·Redis·MySQL·Qdrant), OIDC·ECR 배포, S3 백업
+- **안드로이드 앱 개발** - Expo(React Native)로 웹 기능 이식, 다른 앱에서 공유한 링크로 바로 등록
+  - APK 서명 배포와 앱 자동 업데이트 구현
+
+---
+
 ### 영어 말하기 연습 앱 (Jake English)
 
 **2026.11** | 개인 프로젝트 (FS)
@@ -199,8 +221,8 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
 
 🔗 소개 페이지 https://jakeso.dev/ai/jake-english
 
-- **AI 에이전트로 개발** - Claude Code로 스펙·계획·테스트·구현·PR 리뷰, 닷새 남짓 PR 78개 머지
-  - 기능마다 git worktree 세션을 따로 띄워 동시 작업, 무엇을 만들지와 머지는 직접 판단
+- **병렬 개발 환경 구축** - 기능별 git worktree 세션을 동시에 돌려 약 5일간 PR 78개 머지
+  - 세션마다 Claude Code로 스펙·계획·구현·PR 리뷰, 무엇을 만들지와 머지는 직접 판단
   - 머지 전 단위·실제 모델·복제 음성 녹음·adb 폰 화면 시험까지 에이전트가 수행
   - 키·개인 경로·녹음·비공개 금지어가 든 커밋을 git 훅과 Claude Code 훅 두 겹으로 차단
 - **로컬 음성 처리** - 받아쓰기(whisper.cpp)와 목소리 3종(Qwen3-TTS 복제)을 맥에서 생성
@@ -208,36 +230,6 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
   - Claude API에는 글만 보내고 녹음은 맥 밖으로 내보내지 않음
 - **모델 선택과 응답 속도** - 통역·평가·추천을 Haiku/Sonnet에 같은 입력으로 견줘 일마다 선택
   - Claude 답을 받는 대로 첫 문장부터 목소리로 넘겨 기다림 단축
-
----
-
-### 레큐이브 (Recueve)
-
-**2026.09 ~ 2026.10** | 개인 프로젝트 (FS)
-
-`NestJS` `Next.js` `TypeScript` `Prisma` `MySQL` `Redis` `BullMQ` `Docker` `AWS`
-
-> 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼
-
-🔗 https://recueve.com
-
-- **모노레포 구조 설계** - NestJS + Next.js Turborepo로 백엔드/프론트/워커 앱 분리
-  - 공유 패키지(zod 스키마·타입) 구조로 프론트·백 검증 일원화
-- **인증·권한 시스템 구축** - JWT(RS256) 액세스·리프레시 토큰 인증 및 Role/Tier 기반 RBAC
-  - HttpOnly 쿠키(웹) + Bearer(확장·모바일) 이원화, Google/Kakao OAuth, bcrypt 해싱
-  - Redis 기반 단기 토큰으로 이메일 인증·비밀번호 재설정 처리 (TTL 자동 만료)
-- **NestJS 백엔드 설계** - 컨트롤러/서비스/리포지토리 계층 분리 및 Swagger 자동 문서화
-  - BullMQ + Redis 큐로 콘텐츠 정보 자동 생성 분리 - yt-dlp 자막 추출 후 Haiku 요약 → Sonnet 생성 2단계
-  - 입력 소스 5종 폴백·(uri,locale) 캐시로 비용 절감, 실패 시 크레딧 자동 환불(중복 실행 방지)
-  - throttler 기반 Rate Limiting 및 Winston 구조화 로깅 적용
-- **카테고리 분류체계 설계** - 재귀 CTE 기반 계층 구조 및 캐노니컬 자동매핑
-  - 사이드바 캐시 동기화로 트리 일관성 유지
-- **예약 표시이름 시스템 구현** - username/displayName 도메인 분리 및 상태 머신
-  - 브랜드명·일반명사 예약, 사용자 신청 → 관리자 심사로 배정
-- **프론트엔드 및 배포** - Next.js 16(App Router) + React Query + Tailwind/shadcn, SEO·검색엔진 등록
-  - 다국어(i18n) 구조 설계 - 현재 한·영 적용, 13개 언어로 확장 가능 (에러 메시지 로케일 응답)
-  - 본인 AWS 직접 구축 - EC2 컨테이너(Nginx·백엔드·워커·Redis·MySQL), OIDC·ECR 자동 배포, S3 백업
-- **AI 개발 환경 직접 구축** - PR 리뷰 스킬·오픈소스 기반 이미지 MCP 제작, 영상 제작까지 에이전트 활용
 
 ---
 
@@ -294,9 +286,9 @@ NestJS·Next.js·AWS를 주력으로 쓰며, 인증·권한, 정산처럼 복잡
   - 클라이언트 캐싱·필터링 전환으로 탭 전환 시 API 호출 105회→1회, 네트워크 350KB→50KB
 - **인증 및 보안** - NextAuth.js OAuth(Google/Kakao)·이메일 OTP 인증 및 RBAC 등급별 접근 제어
   - Redis 인증 코드(10분 TTL)·Resend API 우회, AES-256 개인정보 암호화
-- **로그 저장소 분리** - 제약조건으로 버려졌으나 실제 당첨된 조합을 MongoDB Atlas(Mongoose)에 적재
+- **로그 저장소 분리** - 제약조건으로 버려졌지만 당첨된 조합을 MongoDB Atlas(Mongoose)에 적재
   - 사용자별·회차별 집계 파이프라인 구현, LOG_TARGET 환경변수로 파일/MongoDB 듀얼 로깅 전략 선택
-- **SEO 개선** - 버튼 이동을 링크로 바꿔 내부 링크 0→12개, 중복 URL 17→10개, JS를 막던 robots 규칙 제거
+- **SEO 개선** - 버튼을 링크로 바꿔 내부 링크 0→12개, 중복 URL 17→10개, JS 차단 robots 규칙 제거
 - **인프라** - Vercel + Supabase(PostgreSQL), Upstash Redis, MongoDB Atlas, Vercel 자동 배포
 
 ---

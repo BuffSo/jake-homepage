@@ -47,20 +47,60 @@ export function rehypeFigures() {
  * 첫 칸의 글이 긴 표에 표시(md-long-first)를 붙인다 (rehype).
  * .md 표의 첫 칸은 이름표라 줄을 바꾸지 않는다. "기술적 결정" 표처럼 첫 칸이 문장이면 첫 칸이 표를 다 차지해 둘째 칸이 좁아진다.
  * 그런 표만 첫 칸도 줄을 바꾸게 한다. 모양은 globals.css의 .md-long-first가 정한다.
+ * 첫 칸의 글이 over자를 넘는 표와, 머리글 첫 칸이 headers 가운데 하나인 표가 해당한다. "결정" 표는 첫 칸이 모두 짧은 문장(28자)일 수 있는데,
+ * 길이 기준을 그만큼 낮추면 이름과 명령어를 나눈 스킬 표(22~24자)와 여유가 거의 없다.
+ * 칸이 셋 이상이고 첫 칸 뒤의 칸이 모두 수치(0.467, 28/30, 966ms, 3.3%p 같은 값)인 표(검색 지표 표)도 해당하고, md-numeric을 더 붙인다.
+ * 수치 칸은 짧아 표가 좁은 화면 폭에 들어갈 수 있는데, 첫 칸이 줄을 바꾸지 않으면 첫 칸이 화면을 다 쓰고 수치가 옆으로 밀린다.
+ * 머리글 문구로 고르지 않는 것은 원문의 머리글이 바뀌어도 그대로 맞게 하려는 것이다. 스킬 표는 두 칸이라 해당하지 않는다.
  */
-export function rehypeLongFirstColumn({ over = 30 } = {}) {
+const NUMBER = String.raw`[-+]?\d[\d,]*(?:\.\d+)?\s?(?:%p?|[A-Za-z]{1,3}|[가-힣]{1,2})?`;
+const NUMERIC = new RegExp(`^${NUMBER}(?:\\s?/\\s?${NUMBER})?$`);
+
+export function rehypeLongFirstColumn({ over = 30, headers = ["결정"] } = {}) {
   const text = (node) => (node.type === "text" ? node.value : (node.children ?? []).map(text).join(""));
   const elements = (node, tag) => (node?.children ?? []).filter((c) => c.type === "element" && c.tagName === tag);
+  const cells = (tr) => elements(tr, "td").map((td) => text(td).trim());
   const mark = (table) => {
     const rows = elements(table, "tbody").flatMap((tbody) => elements(tbody, "tr"));
-    const long = rows.some((tr) => text(elements(tr, "td")[0] ?? { children: [] }).trim().length > over);
-    if (long) table.properties = { ...table.properties, className: [...(table.properties?.className ?? []), "md-long-first"] };
+    const head = elements(table, "thead").flatMap((thead) => elements(thead, "tr"))[0];
+    const named = headers.includes(text(elements(head, "th")[0] ?? { children: [] }).trim());
+    const long = named || rows.some((tr) => (cells(tr)[0] ?? "").length > over);
+    const numeric =
+      rows.length > 0 && rows.every((tr) => cells(tr).length >= 3 && cells(tr).slice(1).every((cell) => NUMERIC.test(cell)));
+    const added = [...(long || numeric ? ["md-long-first"] : []), ...(numeric ? ["md-numeric"] : [])];
+    if (added.length) table.properties = { ...table.properties, className: [...(table.properties?.className ?? []), ...added] };
   };
   const walk = (node) => {
     for (const child of node.children ?? []) {
       if (child.type === "element" && child.tagName === "table") mark(child);
       else walk(child);
     }
+  };
+  return (tree) => walk(tree);
+}
+
+/**
+ * 원문 HTML 링크(<a>…</a>) 안의 글에는 링크를 다시 걸지 않는다 (remark).
+ * GFM은 글 속의 주소를 자동 링크로 만든다. 링크 글자가 주소인 원문 링크(포트폴리오 "한눈에 보기"의 Jake English 칸)에서는
+ * <a> 안에 <a>가 생기고, 브라우저가 이를 빈 링크와 링크 둘로 나눠 ↗가 두 번 보인다. 그 안의 링크는 글자만 남긴다.
+ */
+export function remarkNoNestedLinks() {
+  const OPEN = /^<a(\s[^>]*)?>$/i;
+  const CLOSE = /^<\/a\s*>$/i;
+  const walk = (node) => {
+    if (!node.children) return;
+    let depth = 0;
+    node.children = node.children.flatMap((child) => {
+      if (child.type === "html") {
+        const tag = child.value.trim();
+        if (OPEN.test(tag)) depth++;
+        else if (CLOSE.test(tag)) depth = Math.max(0, depth - 1);
+        return [child];
+      }
+      if (depth > 0 && child.type === "link") return child.children;
+      walk(child);
+      return [child];
+    });
   };
   return (tree) => walk(tree);
 }

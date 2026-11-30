@@ -18,14 +18,14 @@ chapters:
     drop:
       - 앞의 하네스가
   - slug: prowith
-    detail: 2-2. ProWith
+    detail: 2-3. ProWith
     lead: glance
     after:
       section: 3. AI 활용 - 개발
       until: 3-2. Jake English
       id: prowith-ai
   - slug: lotto-ai
-    detail: 2-3. GENYS Lotto AI
+    detail: 2-4. GENYS Lotto AI
     after:
       section: 5-1. GENYS Lotto AI 성능 개선
       id: lotto-ai-performance
@@ -33,7 +33,7 @@ chapters:
       - find: 잡았습니다(5-1)
         to: 잡았습니다(아래 성능 개선)
   - slug: jake-english
-    detail: 2-4. Jake English
+    detail: 2-2. Jake English
     image: jake-english-video
     imageAlt: Jake English 소개 영상의 첫 장면
 ---
@@ -49,6 +49,7 @@ chapters:
 - image와 imageAlt는 서비스 글(content/site/projects/)이 없는 챕터의 머리 그림이다. Jake English는 열어 볼 서비스가 없어 소개 영상 썸네일을 쓴다(2026-11-23).
 - drop과 replace는 원문의 절 순서와 챕터 순서가 달라 맞지 않는 곳만 고친다. 각 규칙은 정확히 한 번 맞아야 하고, 원문에서 대상이 사라지면 빌드와 테스트가 멈춘다.
   - Recueve: 4절 첫 문단은 앞에 나온 하네스를 가리키지만, 이 페이지에서는 Recueve가 먼저 나온다.
-  - GENYS Lotto AI: 2-3의 "(5-1)"은 절 번호라 이 페이지에서는 바로 아래 절을 가리키는 말로 바꾼다.
-- 원본이 인쇄본 분량에 맞춰 뺀 상세(기술적 결정 표 등)는 동기화 규칙으로 사이트에만 남긴다(scripts/sync.config.mjs).
+  - GENYS Lotto AI: 2-4의 "(5-1)"은 절 번호라 이 페이지에서는 바로 아래 절을 가리키는 말로 바꾼다.
+- 원본이 인쇄본 분량에 맞춰 뺀 상세(ProWith의 쇼핑몰·설정 엔진·백엔드 묶음, GENYS Lotto AI의 로그·계정 전환기 절)는 동기화 규칙으로 사이트에만 남긴다(scripts/sync.config.mjs).
+- detail의 절 번호는 원문 번호라 챕터 순서와 다르다. 원문은 Jake English가 2-2이고, 이 페이지는 Jake English를 맨 뒤에 둔다.
 -->

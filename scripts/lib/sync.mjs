@@ -97,16 +97,46 @@ export function appendSection(text, heading, body) {
   return `${text.replace(/\n+$/, "")}\n\n---\n\n${heading}\n\n${body.replace(/\n+$/, "")}\n`;
 }
 
+const HEADING = /^(#{1,6})\s/;
+const FENCE = /^```/;
+
+// 코드 블록 밖의 제목 줄과 그 단계
+function headingLines(lines) {
+  const found = [];
+  let inFence = false;
+  lines.forEach((line, index) => {
+    if (FENCE.test(line)) inFence = !inFence;
+    else if (!inFence && HEADING.test(line)) found.push({ index, level: HEADING.exec(line)[1].length });
+  });
+  return found;
+}
+
+// 제목 줄이 heading으로 시작하는 절의 줄 범위 [start, end). 같거나 높은 단계의 다음 제목 전까지다.
+// 엉뚱한 절을 잡지 않도록 그 제목 줄은 한 줄이어야 한다.
+function sectionRange(lines, heading) {
+  const all = headingLines(lines);
+  const hits = all.filter((h) => lines[h.index].startsWith(heading));
+  if (hits.length !== 1) {
+    throw new SyncError(`"${heading}" 제목 줄이 한 줄이어야 하는데 ${hits.length}줄입니다`);
+  }
+  const start = hits[0];
+  const end = all.find((h) => h.index > start.index && h.level <= start.level)?.index ?? lines.length;
+  return [start.index, end];
+}
+
 // 원본에서 빠졌지만 사이트에 남길 묶음을 prefix로 시작하는 줄 앞에 끼운다. 엉뚱한 곳에 끼우지 않도록 그 줄은 한 줄이어야 한다.
-// body의 첫 줄(이름표)이 원본에 돌아오면 이 규칙을 지워야 하므로 멈춘다.
-export function insertBefore(text, prefix, body) {
+// within(절 제목)을 주면 그 절 안에서만 찾는다. 같은 제목("#### 기술적 결정")이나 구분선이 프로젝트마다 있을 때 쓴다.
+// body의 첫 줄(이름표)이 원본 어디에든 돌아오면 이 규칙을 지워야 하므로 멈춘다.
+export function insertBefore(text, prefix, body, within) {
   if (typeof body !== "string" || !body.trim()) throw new SyncError(`"${prefix}" 규칙에 끼울 본문(body)이 없습니다`);
   const lines = text.split("\n");
   const label = body.trim().split("\n")[0].trim();
   if (lines.some((l) => l.trim() === label)) throw new SyncError(`"${label}" 줄이 이미 원본에 있습니다`);
-  const hits = lines.flatMap((l, i) => (l.trimStart().startsWith(prefix) ? [i] : []));
+  const [from, to] = within === undefined ? [0, lines.length] : sectionRange(lines, within);
+  const hits = lines.flatMap((l, i) => (i >= from && i < to && l.trimStart().startsWith(prefix) ? [i] : []));
   if (hits.length !== 1) {
-    throw new SyncError(`"${prefix}"로 시작하는 줄이 한 줄이어야 하는데 ${hits.length}줄입니다`);
+    const where = within === undefined ? "" : `"${within}" 절 안에서 `;
+    throw new SyncError(`${where}"${prefix}"로 시작하는 줄이 한 줄이어야 하는데 ${hits.length}줄입니다`);
   }
   lines.splice(hits[0], 0, ...body.replace(/\n+$/, "").split("\n"), "");
   return lines.join("\n");
@@ -118,7 +148,7 @@ const TRANSFORMS = {
   "replace-line": { run: (text, t) => replaceLine(text, t.startsWith, t.with), target: (t) => t.startsWith },
   "append-section": { run: (text, t) => appendSection(text, t.heading, t.body), target: (t) => t.heading },
   "insert-before": {
-    run: (text, t) => insertBefore(text, t.startsWith, t.body),
+    run: (text, t) => insertBefore(text, t.startsWith, t.body, t.within),
     target: (t) => String(t.body ?? "").trim().split("\n")[0],
   },
 };

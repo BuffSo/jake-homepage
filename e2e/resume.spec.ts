@@ -196,6 +196,8 @@ test("자기소개의 핵심 역량은 이름표 바로 아래 목록으로 보�
 });
 
 test("업무 경험의 묶음 제목은 바로 아래 목록에 붙는다", async ({ page }) => {
+  // 원문에서 굵은 글 한 줄 바로 다음 줄이 목록인 곳을 센다. 원문에 묶음 제목이 없으면 화면에도 없어야 한다.
+  const expected = resume.body.match(/^\*\*[^[*][^*]*\*\*\n(?:- |\d+\. )/gm)?.length ?? 0;
   await page.goto("/resume");
   const titles = await page.locator(".md-resume .md-group").evaluateAll((els) =>
     els.map((el) => ({
@@ -204,7 +206,7 @@ test("업무 경험의 묶음 제목은 바로 아래 목록에 붙는다", asyn
       below: parseFloat(getComputedStyle(el).marginBottom),
     })),
   );
-  expect(titles.length).toBeGreaterThan(0);
+  expect(titles.length).toBe(expected);
   for (const title of titles) {
     expect(["UL", "OL"]).toContain(title.next);
     expect(title.below).toBeLessThan(title.above);

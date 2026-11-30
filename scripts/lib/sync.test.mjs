@@ -166,6 +166,69 @@ describe("insertBefore", () => {
   });
 });
 
+describe("insertBefore의 within (절 안에서만 기준 줄을 찾는다)", () => {
+  const DOC = [
+    "## 2. 상세",
+    "",
+    "### 2-1. 가",
+    "",
+    "#### 결정",
+    "",
+    "### 2-2. 나",
+    "",
+    "- 나 불릿",
+    "",
+    "#### 결정",
+    "",
+    "#### 덧붙임",
+    "",
+    "---",
+    "",
+    "## 3. 다음",
+    "",
+    "---",
+    "",
+  ].join("\n");
+
+  test("기준 줄이 글 전체에 여럿이어도 within 절 안에서 한 줄이면 그 앞에 끼운다", () => {
+    const out = insertBefore(DOC, "#### 결정", "**나 묶음**\n\n- 나 상세", "### 2-2. 나").split("\n");
+    assert.deepEqual(out.slice(8, 15), ["- 나 불릿", "", "**나 묶음**", "", "- 나 상세", "", "#### 결정"]);
+    assert.equal(out.indexOf("**나 묶음**") > out.indexOf("### 2-2. 나"), true);
+  });
+
+  test("절은 같거나 높은 단계의 다음 제목 전까지라, 낮은 단계 제목 뒤의 기준 줄도 찾고 다음 절의 줄은 세지 않는다", () => {
+    const out = insertBefore(DOC, "---", "**끝 묶음**", "### 2-2. 나").split("\n");
+    const at = out.indexOf("**끝 묶음**");
+    assert.equal(out[at + 2], "---");
+    assert.ok(at > out.indexOf("#### 덧붙임") && at < out.indexOf("## 3. 다음"));
+  });
+
+  test("within 제목이 없거나 둘 이상이면 멈춘다", () => {
+    assert.throws(() => insertBefore(DOC, "#### 결정", "**묶음**", "### 2-9. 없음"), /"### 2-9. 없음" 제목 줄이 한 줄이어야 하는데 0줄/);
+    assert.throws(() => insertBefore(`${DOC}### 2-2. 나 다시\n`, "#### 결정", "**묶음**", "### 2-2. 나"), /제목 줄이 한 줄이어야 하는데 2줄/);
+  });
+
+  test("within 제목은 제목 줄이어야 한다", () => {
+    assert.throws(() => insertBefore(DOC, "#### 결정", "**묶음**", "- 나 불릿"), /"- 나 불릿" 제목 줄이 한 줄이어야 하는데 0줄/);
+  });
+
+  test("기준 줄이 within 절 안에 없거나 둘 이상이면 멈춘다", () => {
+    assert.throws(() => insertBefore(DOC, "## 3. 다음", "**묶음**", "### 2-2. 나"), /절 안에서 "## 3. 다음"로 시작하는 줄이 한 줄이어야 하는데 0줄/);
+    assert.throws(() => insertBefore(DOC.replace("#### 덧붙임", "#### 결정 둘"), "#### 결정", "**묶음**", "### 2-2. 나"), /절 안에서 "#### 결정"로 시작하는 줄이 한 줄이어야 하는데 2줄/);
+  });
+
+  test("코드 블록 안의 # 줄은 제목으로 보지 않는다", () => {
+    const fenced = DOC.replace("- 나 불릿", "```\n# 주석\n```");
+    const out = insertBefore(fenced, "#### 결정", "**나 묶음**", "### 2-2. 나").split("\n");
+    assert.equal(out[out.indexOf("**나 묶음**") + 2], "#### 결정");
+    assert.ok(out.indexOf("**나 묶음**") > out.indexOf("# 주석"));
+  });
+
+  test("끼울 묶음의 첫 줄은 절 밖에서 원본에 돌아와도 멈춘다", () => {
+    assert.throws(() => insertBefore(DOC.replace("## 3. 다음", "## 3. 다음\n\n**나 묶음**"), "#### 결정", "**나 묶음**", "### 2-2. 나"), /"\*\*나 묶음\*\*" 줄이 이미 원본에 있습니다/);
+  });
+});
+
 test("알 수 없는 변환이면 멈춘다", () => {
   assert.throws(() => applyTransforms("본문", [{ type: "replace-all" }]), SyncError);
 });
@@ -313,36 +376,68 @@ describe("허용 목록 밖은 읽지 않는다", () => {
 
 describe("포트폴리오 동기화 규칙 (scripts/sync.config.mjs)", () => {
   const rules = config.files.find((f) => f.output === "portfolio.md").transforms;
+  // 원본의 차례: 프로젝트마다 기술적 결정 표가 있고(GENYS Lotto AI는 없음), 프로젝트 상세 끝과 다음 장 사이에 구분선이 있다.
   const SOURCE = [
-    "### 2-1. Recueve - 하나",
+    "## 2. 프로젝트 상세",
     "",
-    "본문 하나",
-    "",
-    "### 2-2. ProWith - 둘",
-    "",
-    "본문 둘",
-    "",
-    "### 2-3. GENYS Lotto AI - 셋",
-    "",
-    "본문 셋",
-    "",
-    "### 2-4. Jake English - 넷",
+    "### 2-1. Jake English - 넷",
     "",
     "본문 넷",
     "",
+    "#### 기술적 결정",
+    "",
+    "표 넷",
+    "",
+    "### 2-2. Recueve - 하나",
+    "",
+    "본문 하나",
+    "",
+    "#### 기술적 결정",
+    "",
+    "표 하나",
+    "",
+    "### 2-3. ProWith - 둘",
+    "",
+    "본문 둘",
+    "",
+    "#### 기술적 결정",
+    "",
+    "표 둘",
+    "",
+    "### 2-4. GENYS Lotto AI - 셋",
+    "",
+    "본문 셋",
+    "",
+    "---",
+    "",
+    "## 3. AI 활용 - 개발",
+    "",
+    "---",
+    "",
   ].join("\n");
 
-  test("빠진 상세를 프로젝트마다 다음 제목 앞에 끼운다", () => {
+  test("빠진 상세를 ProWith는 기술적 결정 표 앞에, GENYS Lotto AI는 불릿 뒤 구분선 앞에 끼운다", () => {
     const lines = applyTransforms(SOURCE, rules).split("\n");
     const at = (prefix, from = 0) => lines.findIndex((l, i) => i >= from && l.startsWith(prefix));
     const decisions = lines.flatMap((l, i) => (l === "#### 기술적 결정" ? [i] : []));
-    assert.equal(decisions.length, 2);
-    assert.ok(decisions[0] > at("본문 하나") && decisions[0] < at("### 2-2. ProWith"));
-    assert.ok(decisions[1] > at("본문 둘") && decisions[1] < at("### 2-3. GENYS Lotto AI"));
-    assert.ok(at("**쇼핑몰** - 설정으로 켜는 옵션") > at("본문 둘") && at("**쇼핑몰** - 설정으로 켜는 옵션") < decisions[1]);
+    assert.equal(decisions.length, 3, "기술적 결정 제목은 원본의 세 개뿐이다");
+
+    const shop = at("**쇼핑몰** - 설정으로 켜는 옵션");
+    const prowithDecision = decisions[2];
+    assert.ok(shop > at("본문 둘") && shop < prowithDecision);
+    assert.ok(at("**백엔드·회원 시스템**") < prowithDecision);
+
     const mongo = at("#### 로그는 NoSQL인 MongoDB에 분리해서 저장했습니다");
-    assert.ok(mongo > at("본문 셋") && mongo < at("### 2-4. Jake English"));
-    assert.ok(at("#### 개발 모드에서 등급별 계정을 선택해 바로 테스트하게 했습니다") > mongo);
+    const rule = at("---", at("본문 셋"));
+    assert.ok(mongo > at("본문 셋") && mongo < rule);
+    assert.ok(at("**인프라** - ") > mongo && at("**인프라** - ") < rule);
+    assert.ok(rule < at("## 3. AI 활용 - 개발"));
+  });
+
+  test("Jake English와 Recueve 절은 원본 그대로 둔다", () => {
+    const out = applyTransforms(SOURCE, rules);
+    const part = (text) => text.slice(text.indexOf("### 2-1."), text.indexOf("### 2-3."));
+    assert.equal(part(out), part(SOURCE));
   });
 
   test("끼운 글에 원문 이미지와 인쇄용 묶음이 없다", () => {
@@ -351,8 +446,13 @@ describe("포트폴리오 동기화 규칙 (scripts/sync.config.mjs)", () => {
   });
 
   test("끼울 자리가 없거나 끼울 글의 첫 줄이 원본에 이미 있으면 멈춘다", () => {
-    assert.throws(() => applyTransforms(SOURCE.replace("### 2-3. GENYS Lotto AI - 셋", "### 다른 제목"), rules), SyncError);
-    assert.throws(() => applyTransforms(SOURCE.replace("본문 하나", "#### 기술적 결정"), rules), SyncError);
+    assert.throws(() => applyTransforms(SOURCE.replace("### 2-4. GENYS Lotto AI - 셋", "### 다른 제목"), rules), SyncError);
+    assert.throws(() => applyTransforms(SOURCE.replace("#### 기술적 결정\n\n표 둘", "표 둘"), rules), SyncError);
+    assert.throws(() => applyTransforms(SOURCE.replace("본문 셋\n\n---", "본문 셋"), rules), SyncError);
+    const firstLines = rules.map((r) => r.body.split("\n")[0]);
+    for (const first of firstLines) {
+      assert.throws(() => applyTransforms(SOURCE.replace("본문 넷", first), rules), /이미 원본에 있습니다/, first);
+    }
   });
 
   test("규칙마다 이유가 있다", () => {

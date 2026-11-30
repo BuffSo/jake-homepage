@@ -11,6 +11,7 @@ import {
   rehypeLongFirstColumn,
   rehypeReviews,
   rehypeStackTables,
+  remarkNoNestedLinks,
   remarkSoftBreaks,
 } from "@/lib/markdown-plugins.mjs";
 import { TECH_LOGOS } from "@/lib/tech-logos.mjs";
@@ -20,6 +21,7 @@ import { ExternalLink } from "./external-link";
 // 원문 HTML(<br>, <span>, 그림의 <svg>)은 rehype-raw로 읽고, 원문이 정한 style 속성과 인쇄용 style 요소는 버린다.
 // 원문의 그림(div.fig 안의 svg)은 좁은 화면에서 상자 안에서만 옆으로 넘긴다(rehypeFigures).
 // remark-cjk-friendly는 한글 조사 앞의 닫는 **도 강조로 읽게 한다. 예: **`DEMO Login`**에서
+// 원문 HTML 링크의 글자가 주소면 GFM 자동 링크가 안에 겹쳐 걸리므로 remarkNoNestedLinks로 푼다.
 
 const components: Components = {
   // 다른 사이트로 가는 링크는 새 창으로 열고 ↗를 붙인다 (docs/03-design.md).
@@ -72,7 +74,7 @@ export function MarkdownText({
   groupTitles?: boolean;
   chips?: boolean;
 }) {
-  const remarkPlugins: Options["remarkPlugins"] = [remarkGfm, remarkCjkFriendly];
+  const remarkPlugins: Options["remarkPlugins"] = [remarkGfm, remarkCjkFriendly, remarkNoNestedLinks];
   if (breaks) remarkPlugins.push(remarkSoftBreaks);
   const rehypePlugins: Options["rehypePlugins"] = [rehypeRaw, rehypeDropStyle, rehypeFigures, rehypeLongFirstColumn];
   if (headingIds) rehypePlugins.push([rehypeHeadingIds, { ids: headingIds }]);

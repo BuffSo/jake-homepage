@@ -3,7 +3,7 @@ slug: recueve
 order: 1
 title: Recueve
 summary: 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼
-period: 2026.09 ~ 2026.10
+period: 2026.09 ~ 2026.11
 role: 풀스택 (개인)
 stack:
   - NestJS
@@ -28,7 +28,7 @@ cardImageAlt: Recueve 첫 화면
 sources:
   - 흩어진 관심사를 한곳에 모으는 콘텐츠 큐레이션 플랫폼
   - 풀스택 (개인)
-  - 2026.09~10
+  - 2026.09~11
   - URL 하나만 붙여넣으면
   - 카테고리·설명을 생성
 ---

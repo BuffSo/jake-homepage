@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
 import Markdown from "react-markdown";
+import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import {
   rehypeChipLists,
@@ -13,6 +15,7 @@ import {
   rehypeHeadingIds,
   rehypeReviews,
   rehypeStackTables,
+  remarkNoNestedLinks,
   remarkSoftBreaks,
 } from "../../src/lib/markdown-plugins.mjs";
 import { TECH_LOGOS, techLogo } from "../../src/lib/tech-logos.mjs";
@@ -145,14 +148,88 @@ describe("rehypeFigures", () => {
 });
 
 describe("rehypeLongFirstColumn", () => {
-  const html = (rows) =>
-    render(["| 결정 | 이유 |", "|---|---|", ...rows.map((r) => `| ${r[0]} | ${r[1]} |`)].join("\n"), { rehype: [rehypeLongFirstColumn] });
+  const html = (rows, head = ["문제", "처리"]) =>
+    render([`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.join(" | ")} |`)].join("\n"), {
+      rehype: [rehypeLongFirstColumn],
+    });
 
   test("첫 칸의 글이 긴 표에만 표시를 붙인다", () => {
     assert.match(html([["EC2 한 대에 **업체별 백엔드 컨테이너**, RDS 한 대에서 Database만 분리", "이유"]]), /<table class="md-long-first">/);
     assert.doesNotMatch(html([["**긴 자막의 비용**", "이유"], ["분류할 카테고리가 없음", "이유"]]), /md-long-first/);
     // 이름과 명령어를 줄바꿈으로 나눈 칸(스킬 표)은 글자를 이으면 20자가 넘지만 이름표다
-    assert.doesNotMatch(html([["**업체 로고 생성**<br>`build-tenant-logo`", "하는 일"]]), /md-long-first/);
+    assert.doesNotMatch(html([["**업체 로고 생성**<br>`build-tenant-logo`", "하는 일"]], ["스킬", "하는 일"]), /md-long-first/);
+  });
+
+  test("머리글 첫 칸이 결정인 표는 첫 칸이 짧아도 표시를 붙인다", () => {
+    assert.match(html([["Tailscale 개인 망으로 연결", "이유"], ["녹음은 맥 밖으로 보내지 않음", "이유"]], ["결정", "이유"]), /<table class="md-long-first">/);
+    assert.doesNotMatch(html([["Tailscale 개인 망으로 연결", "이유"]], ["결정 방식", "이유"]), /md-long-first/);
+  });
+
+  test("칸이 셋 이상이고 첫 칸 뒤가 모두 수치인 표는 수치 표 표시도 붙인다", () => {
+    const metrics = [
+      ["1위에 정답 (recall@1)", "0.467", "**0.933**"],
+      ["답변에 쓰는 상위 6개 근거에 정답 포함", "28/30", "30/30"],
+    ];
+    assert.match(html(metrics, ["검색 지표 (질문 30개)", "바꾸기 전", "바꾼 뒤"]), /<table class="md-long-first md-numeric">/);
+    // 단위가 붙은 값, 천 단위 쉼표, 퍼센트 포인트도 수치다. 머리글은 보지 않는다
+    const units = [
+      ["분석 API", "966ms", "31ms"],
+      ["탭 전환 API 호출", "105회", "1회"],
+      ["네트워크", "1,350KB", "50KB"],
+      ["한 문항 차이", "3.3%p", "80%"],
+    ];
+    assert.match(html(units, ["항목", "전", "후"]), /md-numeric/);
+  });
+
+  test("칸이 둘이거나 수치가 아닌 칸이 하나라도 있으면 수치 표가 아니다", () => {
+    assert.doesNotMatch(html([["1위에 정답", "0.933"]], ["지표", "값"]), /md-long-first|md-numeric/);
+    assert.doesNotMatch(html([["2010", "벤처창업대전 **중소기업청장상**", "중소기업청"]], ["연도", "수상명", "수여기관"]), /md-long-first|md-numeric/);
+    assert.doesNotMatch(html([["MRR", "0.650", "올랐음"]], ["지표", "전", "후"]), /md-long-first|md-numeric/);
+    assert.doesNotMatch(html([["MRR", "0.650", ""]], ["지표", "전", "후"]), /md-long-first|md-numeric/);
+    // 스킬 표(두 칸, 첫 칸 22~24자)는 지금처럼 줄을 바꾸지 않는다
+    const skills = [
+      ["**신규 업체 셋업**<br>`new-tenant`", "명령 한 번으로 디렉토리 복제"],
+      ["**업체 로고 생성**<br>`build-tenant-logo`", "로고 소스 이미지를 벡터화"],
+    ];
+    assert.doesNotMatch(html(skills, ["스킬", "하는 일"]), /md-long-first|md-numeric/);
+  });
+
+  test("동기화한 원문에서는 결정 표와 수치 표에만 표시가 붙고, 첫 칸이 이름표인 표는 그대로다", () => {
+    const rendered = ["portfolio.md", "resume.md"].map((f) =>
+      render(readFileSync(`content/synced/${f}`, "utf8"), { rehype: [rehypeRaw, rehypeLongFirstColumn] }),
+    );
+    const tables = rendered.flatMap((h) => h.match(/<table[^>]*>[\s\S]*?<\/table>/g) ?? []);
+    const marked = tables.filter((t) => t.startsWith('<table class="md-long-first'));
+    const decisions = tables.filter((t) => /^<table[^>]*><thead><tr><th>결정<\/th>/.test(t));
+    const numeric = tables.filter((t) => t.startsWith('<table class="md-long-first md-numeric">'));
+    assert.ok(decisions.length >= 3, "결정 표가 원문에 있어야 한다");
+    assert.ok(decisions.every((t) => t.startsWith('<table class="md-long-first">')), "결정 표는 수치 표가 아니다");
+    // 수치 표는 포트폴리오 4절의 검색 지표 표(지표, 바꾸기 전, 바꾼 뒤)다
+    assert.ok(numeric.length >= 1, "수치 표가 원문에 있어야 한다");
+    assert.deepEqual(marked, tables.filter((t) => decisions.includes(t) || numeric.includes(t)));
+    assert.ok(tables.length > marked.length, "이름표 표(스킬, 문제와 처리, 학력 등)가 있어야 한다");
+  });
+});
+
+describe("remarkNoNestedLinks", () => {
+  const html = (md) => render(md, { remark: [remarkNoNestedLinks], rehype: [rehypeRaw] });
+  const anchors = (h) => h.match(/<a [^>]*>[\s\S]*?<\/a>/g) ?? [];
+
+  test("원문 HTML 링크의 글이 주소여도 자동 링크를 다시 걸지 않는다", () => {
+    const md = '소개 영상 <a href="https://youtu.be/abc">https://youtu.be/abc</a> 과 저장소 <a href="https://github.com/a/b">https://github.com/a/b</a> 로 봅니다';
+    assert.deepEqual(anchors(html(md)), [
+      '<a href="https://youtu.be/abc">https://youtu.be/abc</a>',
+      '<a href="https://github.com/a/b">https://github.com/a/b</a>',
+    ]);
+    // 플러그인이 없으면 자동 링크가 안에 걸려 빈 링크가 하나씩 더 생긴다
+    assert.equal(anchors(render(md, { rehype: [rehypeRaw] })).length, 4);
+  });
+
+  test("원문 HTML 링크 밖의 주소는 그대로 자동 링크로 그린다", () => {
+    assert.deepEqual(anchors(html('<a href="https://a.example">이름</a> 다음 https://b.example 끝')), [
+      '<a href="https://a.example">이름</a>',
+      '<a href="https://b.example">https://b.example</a>',
+    ]);
   });
 });
 
