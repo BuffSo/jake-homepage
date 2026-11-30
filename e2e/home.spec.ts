@@ -463,6 +463,55 @@ test.describe("기술 층 강조", () => {
     }
   });
 
+  test("360 폭에서 서비스별 기술 줄은 두 줄 이하로 이름 사이에서만 바뀌고, 칸마다 자기 줄만 자리를 잡아 층을 바꿔도 높이가 그대로다", async ({ page }, testInfo) => {
+    // 서비스별 줄은 휴대폰에서 두 줄까지 허용한다(docs/04-motion.md 기술 층). 360은 서비스 칸이 가장 좁은 휴대폰 폭이다.
+    // 층마다의 기술 줄은 보이지 않게 겹쳐 둔 사본(aria-hidden)에 모두 있으므로, 층을 누르지 않고 사본으로 잰다.
+    test.skip(testInfo.project.name !== "mobile", "휴대폰 폭 확인");
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/");
+    const lines = await page.getByRole("list", { name: "운영 중인 서비스" }).evaluate((ol) => {
+      // 글자 상자의 줄 위치(top) 수가 줄 수다. 칸 안의 줄들은 한 격자 칸에 겹쳐 늘어나므로 높이로 세지 않는다.
+      const rows = (node: Node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      };
+      return [...ol.querySelectorAll("p[aria-hidden]")].map((p) => ({
+        text: p.textContent ?? "",
+        rows: rows(p),
+        // 기술 이름(과 뒤의 「 ·」)은 한 덩이라 두 줄에 걸치면 안 된다. 줄은 「 · 」 뒤에서만 바뀐다.
+        broken: [...p.querySelectorAll("span")].filter((s) => rows(s) > 1).map((s) => s.textContent),
+      }));
+    });
+    expect(lines.some((line) => line.rows > 0)).toBe(true);
+    for (const line of lines) {
+      expect(line.rows, line.text).toBeLessThanOrEqual(2);
+      expect(line.broken, line.text).toEqual([]);
+    }
+
+    // 휴대폰은 칸마다 자기 서비스의 줄만 자리를 잡는다. 다른 서비스의 줄까지 잡으면 줄 하나가 두 줄이 될 때 세 칸이 모두 길어진다.
+    for (const [i, project] of projects.entries()) {
+      const own = [...new Set(home.layers.map((l) => techs(l, project).join(" · ")).filter(Boolean))].sort();
+      const reserved = await serviceItems(page)
+        .nth(i)
+        .locator("p[aria-hidden]")
+        .evaluateAll((ps) => ps.filter((p) => getComputedStyle(p).display !== "none").map((p) => p.textContent ?? ""));
+      expect(reserved.sort(), project.title).toEqual(own);
+    }
+
+    // 층을 바꿔 눌러도 칸과 목록의 높이가 그대로다.
+    const heights = () =>
+      page
+        .getByRole("list", { name: "운영 중인 서비스" })
+        .evaluate((ol) => [ol, ...ol.children].map((el) => el.getBoundingClientRect().height));
+    const before = await heights();
+    for (const target of home.layers) {
+      await layerButton(page, target).tap();
+      await expect(layerButton(page, target)).toHaveAttribute("aria-pressed", "true");
+      expect(await heights(), target.name).toEqual(before);
+    }
+  });
+
   test("하나도 안 쓴 서비스만 흐려진다", async ({ page }, testInfo) => {
     test.skip(!dimLayer, "지금 층 데이터에는 기술을 하나도 안 쓰는 서비스가 있는 층이 없다");
     await page.goto("/");
