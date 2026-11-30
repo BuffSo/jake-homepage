@@ -20,6 +20,12 @@ layers:
       - name: D3.js
         usedBy: [prowith]
         detailOnly: true
+      - name: React Native
+        usedBy: [recueve]
+        detailOnly: true
+      - name: Expo
+        usedBy: [recueve]
+        detailOnly: true
   - name: API
     items:
       - name: NestJS
@@ -66,6 +72,9 @@ layers:
       - name: Prisma
         usedBy: [recueve, prowith, lotto-ai]
         detailOnly: true
+      - name: Qdrant
+        usedBy: [recueve]
+        detailOnly: true
   - name: 인프라
     items:
       - name: AWS
@@ -86,6 +95,9 @@ layers:
         usedBy: [recueve]
       - name: Gemini
         usedBy: [recueve]
+      - name: Voyage
+        usedBy: [recueve]
+        detailOnly: true
 sections:
   work:
     label: WORK

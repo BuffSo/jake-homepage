@@ -112,3 +112,16 @@ test("Codex는 가이드 문서의 실행 기록으로 보고, 낱말만으로�
   const root = fixture({ ...files, "docs/guide/EVAL_answers_20261127.md": "Codex CLI `codex exec -s read-only`로 채점했다" });
   assert.ok(detectTechs(readService(root, config.skipDirs), config.techs).has("Codex"));
 });
+
+test("Voyage는 소스 코드가 부르는 API 주소로 보고, 시험 파일과 문서, 주석으로는 보지 않는다", () => {
+  const url = "const VOYAGE_URL = 'https://api.voyageai.com/v1/embeddings';";
+  const files = {
+    "src/rag/voyage.client.spec.ts": `expect(url).toBe('https://api.voyageai.com/v1/embeddings');`,
+    "src/rag/voyage.test.mjs": url,
+    "docs/guide/RAG_account_20261126.md": url,
+    "src/rag/old.ts": `// ${url}`,
+  };
+  assert.ok(!detectTechs(readService(fixture(files), config.skipDirs), config.techs).has("Voyage"));
+  const root = fixture({ ...files, "src/rag/voyage.client.ts": url });
+  assert.ok(detectTechs(readService(root, config.skipDirs), config.techs).has("Voyage"));
+});

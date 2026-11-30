@@ -25,6 +25,9 @@ const config = {
     "shadcn/ui": [{ file: name("components\\.json") }],
     // 조직도 같은 시각화
     "D3.js": [{ dep: "d3" }, { dep: "d3-org-chart" }],
+    // 안드로이드 앱. React Native와 그 위의 프레임워크 Expo
+    "React Native": [{ dep: "react-native" }],
+    Expo: [{ dep: "expo" }],
     // API: 서버 프레임워크. Node.js는 패키지 매니페스트가 있으면 그 런타임에서 돈다고 본다
     NestJS: [{ dep: "@nestjs/core" }],
     "Node.js": [{ file: name("package\\.json") }],
@@ -54,6 +57,8 @@ const config = {
     Supabase: [{ dep: "@supabase/supabase-js" }],
     // 문서형 DB는 ODM이나 드라이버 패키지로 본다
     MongoDB: [{ dep: "mongoose" }, { dep: "mongodb" }],
+    // RAG 검색의 벡터 색인은 벡터 DB의 클라이언트 패키지로 본다
+    Qdrant: [{ dep: "@qdrant/js-client-rest" }],
     // GitHub Actions로 AWS에 배포하거나, 배포 스크립트가 AWS CLI로 Lambda를 올린다.
     AWS: [
       { file: name("\\.github/workflows/[^/]+\\.ya?ml"), text: line("aws-actions/") },
@@ -73,6 +78,8 @@ const config = {
     "Claude API": [{ dep: "@anthropic-ai/sdk" }],
     // 오픈소스 서버를 바탕으로 만든 이미지 생성 MCP 서버가 Gemini API로 만든 그림을 이 이름으로 저장한다.
     Gemini: [{ file: name("nano-banana_[^/]+") }],
+    // RAG 임베딩. SDK 없이 소스 코드가 Voyage API 주소를 직접 부른다. 시험 파일(.spec, .test)과 문서는 보지 않는다
+    Voyage: [{ file: name("(?![^/]*\\.(spec|test)\\.)[^/]+\\.(ts|tsx|js|mjs)"), text: line("api\\.voyageai\\.com") }],
   },
 };
 
