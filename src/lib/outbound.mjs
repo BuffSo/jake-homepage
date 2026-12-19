@@ -1,8 +1,8 @@
 // 바깥 링크 클릭을 방문 통계의 커스텀 이벤트 값으로 바꾼다 (ADR-0012).
 // 화면(src/components/outbound-clicks.tsx)과 테스트(scripts/lib/outbound.test.mjs)가 같이 쓴다.
+// from은 머문 시간 이벤트의 page와 같은 규칙(src/lib/event-page.mjs)으로 만든다.
 
-// Vercel 커스텀 이벤트는 이름, 키, 값을 각각 255자까지 받는다.
-const MAX = 255;
+import { EVENT_VALUE_MAX, eventPagePath } from "./event-page.mjs";
 
 /**
  * 누른 링크가 사이트 밖으로 나가면 { to, from }을, 아니면 null을 돌려준다.
@@ -21,10 +21,10 @@ export function outboundEvent(href, pageUrl) {
   } catch {
     return null;
   }
-  const from = page.pathname.slice(0, MAX);
+  const from = eventPagePath(pageUrl);
   if (link.protocol === "mailto:") return { to: "email", from };
   if (link.protocol !== "http:" && link.protocol !== "https:") return null;
   if (link.host === page.host) return null;
   const to = (link.host + link.pathname).replace(/\/+$/, "");
-  return { to: to.slice(0, MAX), from };
+  return { to: to.slice(0, EVENT_VALUE_MAX), from };
 }

@@ -1,8 +1,8 @@
 # 방문 통계
 
 > 정함: 2026-10-24 ([ADR-0012](../adr/0012-vercel-web-analytics.md), PR #42에서 넣고 본인 방문 빼기를 더함), 머문 시간 2026-12-19 추가
-> 코드: `src/components/site-analytics.tsx`, `src/components/page-views.tsx`, `src/components/outbound-clicks.tsx`, `src/components/dwell-time.tsx`, `src/lib/outbound.mjs`, `src/lib/dwell.mjs`, `src/lib/stats-opt-out.mjs`
-> 확인: `scripts/lib/outbound.test.mjs`, `scripts/lib/dwell.test.mjs`, `scripts/lib/stats-opt-out.test.mjs`
+> 코드: `src/components/site-analytics.tsx`, `src/components/page-views.tsx`, `src/components/outbound-clicks.tsx`, `src/components/dwell-time.tsx`, `src/lib/outbound.mjs`, `src/lib/dwell.mjs`, `src/lib/event-page.mjs`, `src/lib/stats-opt-out.mjs`
+> 확인: `scripts/lib/outbound.test.mjs`, `scripts/lib/dwell.test.mjs`, `scripts/lib/event-page.test.mjs`, `scripts/lib/stats-opt-out.test.mjs`
 
 사이트의 방문 통계를 어떻게 세는지에 대한 기준입니다. 다른 사이트에 방문 통계를 넣을 때도 같은 방식으로 씁니다. 구현하며 겪은 문제와 확인 방법도 함께 둡니다.
 
@@ -41,7 +41,8 @@
   - 순수 함수 `outboundEvent(a.href, location.href)`가 `{ to, from }`이나 `null`을 돌려주고, 값이 있으면 `track("outbound", 값)`을 부릅니다.
   - 오른쪽 메뉴로 새 탭에 여는 것은 잡지 못합니다.
 - **머문 시간**
-  - 시간 재기와 구간 나누기는 순수 함수(`createDwellTimer(page, now, visible)`, `dwellBucket(ms)`)에 두고, 컴포넌트는 브라우저 이벤트만 잇습니다. 시계를 흉내 내 `node --test`로 경계 값과 한 번만 보내기를 시험할 수 있습니다.
+  - 시간 재기와 구간 나누기는 순수 함수(`createDwellTimer(pageUrl, now, visible)`, `dwellBucket(ms)`)에 두고, 컴포넌트는 브라우저 이벤트만 잇습니다. 시계를 흉내 내 `node --test`로 경계 값과 한 번만 보내기를 시험할 수 있습니다.
+  - `page`는 바깥 링크의 `from`과 같은 함수 `eventPagePath(pageUrl)`(`src/lib/event-page.mjs`)로 만듭니다. 쿼리와 해시를 떼고 255자로 자르며, 두 이벤트의 경로 규칙이 어긋나지 않게 한 곳에 둡니다.
   - 컴포넌트는 `usePathname()`이 바뀔 때마다 effect에서 새 조회를 시작합니다. 경로만 보므로 쿼리나 해시만 바뀌면 같은 조회입니다. 패키지의 페이지 조회도 같은 기준입니다.
   - 시작할 때 `document.visibilityState`가 `visible`이면 그때부터, 아니면 처음 보일 때부터 잽니다. 시계는 `performance.now()`입니다.
   - `document`의 `visibilitychange`(숨겨질 때), `window`의 `pagehide`, effect 정리(사이트 안 이동) 중 처음 오는 때에 `track("dwell", { page, time })`을 한 번 부릅니다. 타이머가 두 번째부터는 값을 돌려주지 않아, 숨긴 뒤 닫을 때 두 이벤트가 연달아 와도 하나만 갑니다.

@@ -16,7 +16,7 @@ export function DwellTime() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const timer = createDwellTimer(location.pathname, performance.now(), document.visibilityState === "visible");
+    const timer = createDwellTimer(location.href, performance.now(), document.visibilityState === "visible");
     const send = () => {
       const data = timer.end(performance.now());
       if (data) track(DWELL_EVENT, data);
