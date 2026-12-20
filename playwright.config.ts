@@ -15,6 +15,10 @@ export default defineConfig({
     trace: "retain-on-failure",
     // 기본은 움직임 줄이기라 첫 화면의 마지막 장면을 바로 본다. 움직임은 e2e/intro.spec.ts에서만 켠다.
     reducedMotion: "reduce",
+    // 헤드리스 Chromium은 글꼴 힌팅을 full로 덮어써, 리눅스(CI)에서 글자 폭을 정수 px로 반올림한다(Geist Mono 11px 6.6 → 7px).
+    // 맥과 실제 휴대폰은 반올림하지 않으므로, 안드로이드 Chrome과 같은 slight로 맞춰 CI도 같은 폭으로 줄바꿈을 잰다.
+    // 맥에서는 글자를 CoreText가 재므로 바뀌는 것이 없다(docs/guide/E2E_CI_글자_폭_20261220.md).
+    launchOptions: { args: ["--font-render-hinting=slight"] },
   },
   projects: [
     {
